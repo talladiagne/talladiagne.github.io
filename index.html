@@ -2,1068 +2,708 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Talla DIAGNE | Academic Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Talla Diagne, PhD student at CEA Saclay (SPEC/LEPO): electronic processes in InGaN/GaN LEDs studied by electro-emission and near-field microscopy.">
+  <meta property="og:title" content="Talla DIAGNE | Academic Portfolio">
+  <meta property="og:description" content="PhD student at CEA Saclay working on charge injection and Auger–Meitner losses in nitride LEDs.">
+  <meta property="og:type" content="website">
+
+  <!-- Google tag (gtag.js) : déplacé dans le <head> -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RV5EL5963W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-RV5EL5963W');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --primary: #1d3557;
-      --secondary: #457b9d;
-      --accent: #a8dadc;
-      --light: #f1faee;
-      --text: #333;
-      --bg: #f8f9fa;
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --ink: #15203a;
+      --muted: #55607a;
+      --line: #d8deea;
+      --blue: #1f3fd9;          /* bleu d'émission InGaN */
+      --blue-soft: #e4e9ff;
+      --bar-edu: #5c7393;
+      --bar-pro: #15203a;
+      --bar-phd: #1f3fd9;
+      --bar-text: #ffffff;
+      --award: #a3541c;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Public Sans', system-ui, sans-serif;
     }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #0e1424;
+        --surface: #151d31;
+        --ink: #e7ecf7;
+        --muted: #9aa6c0;
+        --line: #2a3550;
+        --blue: #8a9dff;
+        --blue-soft: #1e2a52;
+        --bar-edu: #4a5f80;
+        --bar-pro: #2c3a5c;
+        --bar-phd: #3651e0;
+        --bar-text: #ffffff;
+        --award: #e59a62;
+      }
+    }
+
+    /* Bilingue : seul le contenu de la langue active est affiché */
+    html[lang="en"] .fr, html[lang="fr"] .en { display: none !important; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
     body {
-      font-family: 'Inter', sans-serif;
       margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: var(--sans);
+      font-size: 1rem;
       line-height: 1.6;
-      font-size: 16px;
+      color: var(--ink);
+      background: var(--bg);
     }
+    a { color: var(--blue); text-underline-offset: 2px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+
+    /* En-tête */
     header {
-      background-color: var(--primary);
-      color: white;
-      padding: 1rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
-    .header-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0.5rem;
+    .bar {
+      max-width: 880px; margin: 0 auto; padding: .7rem 1.25rem;
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
     }
-    nav {
-      display: flex;
-      gap: 0.75rem;
-      margin-top: 0.75rem;
-      flex-wrap: wrap;
-      justify-content: center;
+    .brand { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; color: var(--ink); text-decoration: none; margin-right: auto; }
+    nav { display: flex; gap: .25rem; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 500; padding: .3rem .55rem; border-radius: 4px; }
+    nav a:hover, nav a.active { color: var(--ink); background: var(--blue-soft); }
+    #lang-btn {
+      font: 600 .85rem var(--sans); color: var(--ink); background: transparent;
+      border: 1px solid var(--line); border-radius: 4px; padding: .3rem .6rem; cursor: pointer;
     }
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-weight: 500;
-      padding: 0.5rem;
-      border-radius: 4px;
-      transition: all 0.3s ease;
-      font-size: 0.9rem;
-    }
-    nav a:hover, nav a.active {
-      background-color: var(--secondary);
-    }
-    main {
-      width: 95%;
-      max-width: 900px;
-      margin: 1rem auto;
-      padding: 1rem;
-      background-color: white;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      border-radius: 8px;
-    }
-    h1, h2, h3 {
-      color: var(--primary);
-      margin-top: 0;
-    }
-    h1 {
-      font-size: 1.5rem;
-      text-align: center;
-    }
-    h2 {
-      font-size: 1.3rem;
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 0.5rem;
-      margin-top: 1.5rem;
-      margin-bottom: 1rem;
-    }
-    h3 {
-      font-size: 1.1rem;
-      margin-top: 1.2rem;
-      color: var(--secondary);
-    }
-    section {
-      margin-bottom: 2rem;
-    }
-    ul {
-      padding-left: 1.2rem;
-    }
-    li {
-      margin-bottom: 0.6rem;
-    }
-    strong {
-      font-weight: 600;
-    }
-    a {
-      color: var(--secondary);
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-    a:hover {
-      color: var(--primary);
-      text-decoration: underline;
-    }
-    .download-btn {
-      display: inline-block;
-      background-color: var(--primary);
-      color: white;
-      padding: 0.5rem 1rem;
-      border-radius: 4px;
-      margin-top: 0.5rem;
-      font-size: 0.85rem;
-      transition: background-color 0.3s;
-      text-align: center;
-    }
-    .download-btn:hover {
-      background-color: var(--secondary);
-      text-decoration: none;
-    }
-    .project-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .project-card {
-      border: 1px solid #e0e0e0;
-      padding: 1rem;
-      border-radius: 6px;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .project-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
-    }
-    .page {
-      display: none;
-    }
-    .page.active {
-      display: block;
-      animation: fadeIn 0.5s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    footer {
-      background-color: var(--primary);
-      color: white;
-      text-align: center;
-      padding: 1rem;
-      margin-top: 1.5rem;
-      font-size: 0.9rem;
-    }
-    .timeline-item {
-      position: relative;
-      padding-left: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .timeline-item:before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background-color: var(--secondary);
-    }
-    .timeline-item:after {
-      content: '';
-      position: absolute;
-      left: 5px;
-      top: 12px;
-      bottom: -1.5rem;
-      width: 1px;
-      background-color: #ddd;
-    }
-    .timeline-item:last-child:after {
-      display: none;
-    }
-    .skills-category {
-      margin-bottom: 1.2rem;
-    }
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .skill-tag {
-      background-color: var(--light);
-      padding: 0.3rem 0.6rem;
-      border-radius: 20px;
-      font-size: 0.85rem;
-    }
-    #translate-btn {
-      background-color: var(--secondary);
-      padding: 0.5rem 1rem;
-      border-radius: 4px;
-      transition: background-color 0.3s;
-      margin-left: 1rem;
-      font-family: 'Inter', sans-serif;
-      font-weight: 500;
-      color: white;
-      border: none;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-    #translate-btn:hover {
-      background-color: var(--accent);
-      color: var(--primary);
-    }
+    #lang-btn:hover { border-color: var(--blue); color: var(--blue); }
 
-    /* Tablet */
-    @media (min-width: 768px) {
-      .header-container {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1rem;
-      }
-      nav {
-        margin-top: 0;
-        gap: 1rem;
-      }
-      nav a {
-        font-size: 1rem;
-        padding: 0.5rem 1rem;
-      }
-      h1 {
-        font-size: 1.8rem;
-        text-align: left;
-      }
-      h2 {
-        font-size: 1.5rem;
-      }
-      h3 {
-        font-size: 1.2rem;
-      }
-      main {
-        padding: 1.5rem;
-        margin: 1.5rem auto;
-      }
-      .project-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.2rem;
-      }
-    }
+    main { max-width: 880px; margin: 0 auto; padding: 0 1.25rem; }
 
-    /* Desktop */
-    @media (min-width: 1024px) {
-      main {
-        padding: 2rem;
-      }
-      h1 {
-        font-size: 2rem;
-      }
-      h2 {
-        font-size: 1.8rem;
-      }
-      h3 {
-        font-size: 1.4rem;
-      }
-      .project-grid {
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 1.5rem;
-      }
+    /* Hero */
+    .hero { padding: 3.5rem 0 2.5rem; border-bottom: 1px solid var(--line); }
+    .hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.05; margin: 0 0 .6rem; letter-spacing: -.01em; }
+    .hero .role { font-size: 1.1rem; color: var(--muted); margin: 0 0 1.4rem; }
+    .hero .intro { max-width: 62ch; margin: 0 0 1.4rem; }
+    .links { display: flex; gap: .6rem 1.2rem; flex-wrap: wrap; font-weight: 500; }
+
+    /* Sections */
+    section.block { padding: 2.5rem 0; border-bottom: 1px solid var(--line); }
+    section.block:last-of-type { border-bottom: none; }
+    h2 { font-family: var(--serif); font-weight: 600; font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.5rem; }
+    h3 { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; margin: 2.2rem 0 1rem; }
+    h4 { font-size: .95rem; font-weight: 600; margin: 1rem 0 .5rem; }
+
+    /* Entrées datées */
+    .entry { display: grid; grid-template-columns: 9.5rem 1fr; gap: .2rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+    .entry:first-of-type { border-top: none; padding-top: 0; }
+    .entry .date { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; padding-top: .1rem; }
+    .entry .title { font-weight: 600; margin: 0; }
+    .entry .org { margin: 0 0 .4rem; }
+    .entry p { margin: .3rem 0; }
+    .entry ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+    .entry li { margin-bottom: .25rem; }
+    .kw { font-size: .9rem; color: var(--muted); }
+    @media (max-width: 640px) { .entry { grid-template-columns: 1fr; } }
+
+    /* Compétences */
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+    .tags li { border: 1px solid var(--line); border-radius: 3px; padding: .15rem .55rem; font-size: .88rem; background: var(--surface); }
+
+    /* Publications & communications */
+    .refs { list-style: none; padding: 0; margin: 0; }
+    .refs li { padding: .9rem 0; border-top: 1px solid var(--line); }
+    .refs li:first-child { border-top: none; padding-top: 0; }
+    .refs .ttl { font-weight: 600; display: block; }
+    .refs .meta { color: var(--muted); font-size: .92rem; display: block; }
+    .refs .aff { color: var(--muted); font-size: .82rem; display: block; margin-top: .3rem; }
+    .me { font-weight: 600; color: var(--blue); }
+    .prize { color: var(--award); font-weight: 600; display: block; margin-top: .2rem; }
+
+    /* Projets */
+    .project { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1.5rem; align-items: start; padding: 1rem 0; border-top: 1px solid var(--line); }
+    .project:first-of-type { border-top: none; }
+    .project h4 { margin: 0; font-size: 1rem; }
+    .project p { margin: .2rem 0 0; font-size: .93rem; }
+    .project .meta { color: var(--muted); font-size: .85rem; }
+    .lock { font-size: .78rem; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 .35rem; margin-left: .4rem; vertical-align: middle; }
+    .btn {
+      display: inline-block; font: 500 .88rem var(--sans); color: var(--blue); background: transparent;
+      border: 1px solid var(--blue); border-radius: 4px; padding: .35rem .8rem; text-decoration: none; cursor: pointer; white-space: nowrap;
+    }
+    .btn:hover { background: var(--blue); color: var(--surface); text-decoration: none; }
+    @media (max-width: 560px) { .project { grid-template-columns: 1fr; } .project .btn { justify-self: start; margin-top: .4rem; } }
+
+    #password-prompt { display: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.2rem; margin: 0 0 1.5rem; }
+    #password-prompt.open { display: block; }
+    #password-prompt p { margin: 0 0 .6rem; }
+    .pw-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .pw-row input { flex: 1 1 200px; font: inherit; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); }
+    #password-error { color: #c0392b; margin: .6rem 0 0; display: none; }
+    #password-error.show { display: block; }
+
+    /* Contact */
+    .contact dl { display: grid; grid-template-columns: 8rem 1fr; gap: .5rem 1rem; margin: 0; }
+    .contact dt { color: var(--muted); }
+    .contact dd { margin: 0; }
+
+    footer { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 3rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+    footer p { margin: .2rem 0; }
+
+    /* Frise chronologique : janv. 2020 -> janv. 2027 (84 mois, 7 ans) */
+    :root { --t-edu: #8a5a12; --t-work: #127567; --t-phd: #1f3fd9; }
+    @media (prefers-color-scheme: dark) { :root { --t-edu: #d9b26a; --t-work: #57c7b3; --t-phd: #8a9dff; } }
+    .edu  { --c: var(--t-edu); }
+    .work { --c: var(--t-work); }
+    .phd  { --c: var(--t-phd); }
+
+    .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 0 0 1.2rem; padding: 0; list-style: none; font-size: .88rem; color: var(--muted); }
+    .legend li { display: flex; align-items: center; gap: .45rem; }
+    .legend i { width: 14px; height: 8px; border-radius: 2px; background: var(--c); }
+
+    .gantt { margin: 0 0 1rem; }
+    .g-row { display: grid; grid-template-columns: 15rem 1fr; gap: 1rem; align-items: center; padding: .35rem 0; }
+    .g-label { line-height: 1.25; }
+    .g-label b { display: block; font-weight: 600; font-size: .92rem; }
+    .g-label span.g-sub { display: block; font-size: .8rem; color: var(--muted); }
+    .g-track {
+      position: relative; height: 22px;
+      background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+      background-size: calc(100% / 7) 100%;
+    }
+    .g-bar { position: absolute; top: 5px; height: 12px; border-radius: 3px; background: var(--c); }
+    .g-bar.ongoing { border-radius: 3px 0 0 3px; }
+    .g-axis .g-track { height: 1.2rem; background-image: none; }
+    .g-axis .g-track > span { position: absolute; top: 0; font-size: .75rem; font-weight: 600; color: var(--muted); transform: translateX(3px); }
+    @media (max-width: 640px) {
+      .g-row { grid-template-columns: 1fr; gap: .25rem; padding: .5rem 0; }
+      .g-axis .g-label { display: none; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-container">
-      <h1 data-en="Talla DIAGNE" data-fr="Talla DIAGNE">Talla DIAGNE</h1>
-      <nav>
-        <a href="#academic-cv" class="active" data-en="Academic CV" data-fr="CV Académique">Academic CV</a>
-        <a href="#projects" data-en="Projects" data-fr="Projets">Projects</a>
-        <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
+    <div class="bar">
+      <a class="brand" href="#top">Talla DIAGNE</a>
+      <nav aria-label="Main">
+        <a href="#cv"><span class="en">CV</span><span class="fr">CV</span></a>
+        <a href="#research"><span class="en">Research</span><span class="fr">Recherche</span></a>
+        <a href="#projects"><span class="en">Projects</span><span class="fr">Projets</span></a>
+        <a href="#contact"><span class="en">Contact</span><span class="fr">Contact</span></a>
       </nav>
-      <button id="translate-btn">FR</button>
+      <button id="lang-btn" type="button" aria-label="Passer en français">FR</button>
     </div>
   </header>
 
-  <main>
-    <!-- Academic CV Page -->
-    <section id="academic-cv" class="page active">
-      <h2 data-en="🎓 Academic Curriculum Vitae" data-fr="🎓 Curriculum Vitae Académique">🎓 Academic Curriculum Vitae</h2>
-      
-<section>
-  <h3 data-en="💼 Employment History" data-fr="💼 Expérience Professionnelle">💼 Employment History</h3>
-  <div class="timeline">
-    <div class="timeline-item">
-      <strong data-en="Oct. 2025 – /" data-fr="Oct. 2025 – /">Oct. 2025 – /</strong> 
-      <span data-en="PhD student" data-fr="Doctorant">PhD student</span><br />
+  <main id="top">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <h1>Talla Diagne</h1>
+      <p class="role">
+        <span class="en">PhD student, CEA Paris-Saclay (SPEC / LEPO) and teaching assistant at Institut d'Optique</span>
+        <span class="fr">Doctorant au CEA Paris-Saclay (SPEC / LEPO) et doctorant-enseignant à l'Institut d'Optique</span>
+      </p>
+      <p class="intro en">
+        I study charge injection and Auger–Meitner losses in operating InGaN/GaN light-emitting diodes, using electro-emission microscopy (LEEM-PEEM) and near-field optical microscopy to relate nanoscale structural defects and alloy disorder to radiative efficiency.
+      </p>
+      <p class="intro fr">
+        J'étudie l'injection de charge et les pertes Auger–Meitner dans des diodes électroluminescentes InGaN/GaN en fonctionnement, en combinant microscopie d'électro-émission (LEEM-PEEM) et microscopie optique en champ proche pour relier défauts structuraux et désordre d'alliage à l'efficacité radiative.
+      </p>
 
-      <a href="https://iramis.cea.fr/spec/lepo/" target="_blank" rel="noopener noreferrer"
-         data-en="CEA IRAMIS, Gif-sur-Yvette, France — DRF / IRAMIS / SPEC / LEPO"
-         data-fr="CEA IRAMIS, Gif-sur-Yvette, France — DRF / IRAMIS / SPEC / LEPO">
-        CEA IRAMIS, Gif-sur-Yvette, France — DRF / IRAMIS / SPEC / LEPO
-      </a><br />
+      <div class="links">
+        <a href="mailto:talla.diagne@cea.fr">talla.diagne@cea.fr</a>
+        <a href="https://www.linkedin.com/in/talla-diagne-29266819b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/talladiagne" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </section>
 
-      <u data-en="Study of electronic processes in nitride LEDs by electro-emission microscopy:"
-         data-fr="Étude des processus électroniques dans les LED nitrures par microscopie d’émission électronique :">
-        Study of electronic processes in nitride LEDs by electro-emission microscopy:
-      </u>
+    <!-- ===================== CV ===================== -->
+    <section class="block" id="cv">
+      <h2><span class="en">Curriculum vitae</span><span class="fr">Curriculum vitæ</span></h2>
 
-      <span
-        data-en="Research focused on charge injection mechanisms and Auger–Meitner losses in nitride-based LEDs, combining nanoscale investigation of structural defects and alloy disorder with advanced electron and near-field optical microscopy techniques."
-        data-fr="Travaux de recherche portant sur les mécanismes d’injection de charge et les pertes Auger–Meitner dans les LED à base de nitrures, combinant l’étude à l’échelle nanométrique des défauts structurels et du désordre d’alliage à l’aide de techniques avancées de microscopie électronique et optique en champ proche.">
-        Research focused on charge injection mechanisms and Auger–Meitner losses in nitride-based LEDs, combining nanoscale investigation of structural defects and alloy disorder with advanced electron and near-field optical microscopy techniques.
-      </span><br />
-
-      <em data-en="Keywords:" data-fr="Mots-clés :">Keywords:</em>
-      <span
-        data-en="Structural defects • Nitride materials • LEEM-PEEM (Low Energy Electron Microscopy – PhotoElectron Emission Microscopy) • Auger-Meitner electrons • LED • SNOM (scanning near-field optical microscopy) • UHV (Ultra-high vacuum)"
-        data-fr="Défauts structurels • Matériaux nitrures • LEEM-PEEM (microscopie électronique à basse énergie – microscopie de photoémission électronique) • Électrons Auger-Meitner • LED • SNOM (microscopie optique en champ proche) • UHV (ultra vide)">
-        Structural defects • Nitride materials • LEEM-PEEM (Low Energy Electron Microscopy – PhotoElectron Emission Microscopy) • Auger-Meitner electrons • LED • SNOM (scanning near-field optical microscopy) • UHV (Ultra-high vacuum)
-      </span>
-    </div>
-
-    
-    <!-- Nouveau poste: Teaching Assistant -->
-    <div class="timeline-item">
-      <strong data-en="Sept. 2025 – /" data-fr="Sept. 2025 – /">Sept. 2025 – /</strong> 
-      <span data-en="Teaching assistant" data-fr="Docotrant-enseignant">Teaching assistant</span><br />
-      <a href="https://lense.institutoptique.fr/" target="_blank" rel="noopener noreferrer" 
-         data-en="Institut d'Optique Graduate School, Palaiseau, France."
-         data-fr="Institut d'Optique Graduate School, Palaiseau, France.">
-        Institut d'Optique Graduate School, Palaiseau, France.
-      </a><br />
-      <ul>
-        <li data-en="Mathematics & Signal – TD (theoretical exercises) and Labworks."
-            data-fr="Mathématiques & Signal – TD (travaux dirigés) et TP (travaux pratiques).">
-          Mathematics & Signal – TD (theoretical exercises) and Labworks.
-        </li>
-        <li data-en="Semiconductors – TD sessions."
-            data-fr="Semi-conducteurs – Séances de TD.">
-          Semiconductors – TD sessions.
-        </li>
-        <li data-en="Polarization – Labwork with 2nd-year graduate students."
-            data-fr="Polarisation – TPs avec les étudiants de 2ème année de cycle ingénieur.">
-          Polarization – Labwork with 2nd-year graduate students.
-        </li>
+      <ul class="legend">
+        <li class="phd"><i></i><span class="en">PhD</span><span class="fr">Thèse</span></li>
+        <li class="work"><i></i><span class="en">Work experience</span><span class="fr">Expérience professionnelle</span></li>
+        <li class="edu"><i></i><span class="en">Education</span><span class="fr">Formation</span></li>
       </ul>
-    </div>
-    
-        <div class="timeline">
-          <div class="timeline-item">
-            <strong data-en="Jul. 2025 – Sept. 2025" data-fr="Juillet 2025 – Sept. 2025">Jul. 2025 – Sept. 2025</strong> 
-            <span data-en="Research intern" data-fr="Stagiaire chercheur">Research intern</span><br />
-            <a href="https://www.epfl.ch/labs/pvlab/" target="_blank" rel="noopener noreferrer" data-en="Photovoltaic Lab at EPFL" data-fr="Laboratoire Photovoltaïque à l'EPFL">Photovoltaic Lab at EPFL</a>, 
-            <span data-en="Neuchâtel, Switzerland" data-fr="Neuchâtel, Suisse">Neuchâtel, Switzerland</span><br />
-            <u data-en="Assessing the potential of solar-powered EV charging stations in Dakar:" data-fr="Évaluation du potentiel des stations de recharge solaires pour véhicules électriques à Dakar :">Assessing the potential of solar-powered EV charging stations in Dakar:</u> 
-            <span data-en="Analyzed workplace-based charging scenarios (naive, smart, bidirectional) using city-specific modeling to evaluate PV integration, energy self-sufficiency, and real-world scalability to optimize solar use for EVs while reducing grid impact and carbon emissions." 
-                  data-fr="Analyse des scénarios de recharge en milieu professionnel (naïf, intelligent, bidirectionnel) utilisant une modélisation spécifique à la ville pour évaluer l'intégration photovoltaïque, l'autosuffisance énergétique et l'évolutivité réelle afin d'optimiser l'utilisation solaire pour les VE tout en réduisant l'impact sur le réseau et les émissions carbone.">
-              Analyzed workplace-based charging scenarios (naive, smart, bidirectional) using city-specific modeling to evaluate PV integration, energy self-sufficiency, and real-world scalability to optimize solar use for EVs while reducing grid impact and carbon emissions.
-            </span>
-          </div>
-          
-          <div class="timeline-item">
-            <strong data-en="Dec. 2022 – Sept. 2025" data-fr="Déc. 2022 – Sept. 2025">Dec. 2022 – Sept. 2025</strong> 
-            <span data-en="Apprentice research engineer" data-fr="Ingénieur de recherche en apprentissage">Apprentice research engineer</span><br />
-            <span data-en="CEA LETI, Grenoble, France. DRT/DOPT/SNAP/LITE." data-fr="CEA LETI, Grenoble, France. DRT/DOPT/SNAP/LITE.">CEA LETI, Grenoble, France. DRT/DOPT/SNAP/LITE.</span><br />
-            <u data-en="Integration, piloting and testing of innovative photometric measuring instruments:" data-fr="Intégration, pilotage et test d'instruments de mesure photométriques innovants :">Integration, piloting and testing of innovative photometric measuring instruments:</u> 
-            <span data-en="Development of new means of characterizing microLED microdisplays GaN-on-Si intended for VR/AR applications." 
-                  data-fr="Développement de nouvelles méthodes de caractérisation de micro-affichages microLED GaN-sur-Si destinés aux applications VR/AR.">
-              Development of new means of characterizing microLED microdisplays GaN-on-Si intended for VR/AR applications.
-            </span><br />
-            <em data-en="Skills:" data-fr="Compétences :">Skills:</em> 
-            <span data-en="Semiconductors • Python • Optical instrumentation • Radiometry • Image processing • Wafer prober • Electro-optical testing • GUI design" 
-                  data-fr="Semi-conducteurs • Python • Instrumentation optique • Radiométrie • Traitement d'image • Sonde à wafer • Tests électro-optiques • Conception d'IHM">
-              Semiconductors • Python • Optical instrumentation • Radiometry • Image processing • Wafer prober • Electro-optical testing • GUI design
-            </span>
-          </div>
+
+      <div class="gantt" role="img" aria-label="Timeline of education and positions, 2020 to 2026">
+        <div class="g-row g-axis">
+          <div class="g-label"></div>
+          <div class="g-track"><span style="left:0.00%">2020</span><span style="left:14.29%">2021</span><span style="left:28.57%">2022</span><span style="left:42.86%">2023</span><span style="left:57.14%">2024</span><span style="left:71.43%">2025</span><span style="left:85.71%">2026</span></div>
         </div>
-      </section>
-
-      <section>
-        <h3 data-en="🎓 Education" data-fr="🎓 Formation">🎓 Education</h3>
-        <div class="timeline">
-          <div class="timeline-item">
-            <strong data-en="Sept. 2023 – Sept. 2025" data-fr="Sept. 2023 – Sept. 2025">Sept. 2023 – Sept. 2025</strong><br />
-            <a href="https://www.univ-st-etienne.fr/fr/formation/master-XB/master-XB/master-optique-image-vision-multimedia-parcours-advanced-imaging-and-material-appearance-metrology-and-modeling-aima-5_09_07_0015_FR.html" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               data-en="Université Jean Monnet (Saint-Étienne, France)"
-               data-fr="Université Jean Monnet (Saint-Étienne, France)">
-              Université Jean Monnet (Saint-Étienne, France)
-            </a><br />
-            <span data-en="Master of Science – OIVM-AIMA: Metrology & Modeling, Dual degree in Optics/Photonics"
-                  data-fr="Master de Science – OIVM-AIMA : Métrologie & Modélisation, Double diplôme en Optique/Photonique">
-              Master of Science – OIVM-AIMA: Metrology & Modeling, Dual degree in Optics/Photonics
-            </span>
-          </div>
-          
-          <div class="timeline-item">
-            <strong data-en="Sept. 2022 – Sept. 2025" data-fr="Sept. 2022 – Sept. 2025">Sept. 2022 – Sept. 2025</strong><br />
-            <a href="https://www.institutoptique.fr/" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               data-en="Institut d'Optique Graduate School – Université Paris-Saclay (Palaiseau, France)"
-               data-fr="Institut d'Optique Graduate School – Université Paris-Saclay (Palaiseau, France)">
-              Institut d'Optique Graduate School – Université Paris-Saclay (Palaiseau, France)
-            </a><br />
-            <span data-en="Master of Engineering – Optics and Photonics"
-                  data-fr="Ingénieur – Optique et Photonique">
-              Master of Engineering – Optics and Photonics
-            </span><br />
-            <span data-en="Relevant courses: Lasers – Semiconductors – Quantum mechanics – C – Optical Design – Instrumental & Physical Optics – Photometry & Radiometry – Signal Processing – Electromagnetism – Polarisation – Machine Learning – Non-linear Optics – Astronomical Interferometry – Colorimetry"
-                  data-fr="Cours pertinents : Lasers – Semi-conducteurs – Mécanique quantique – C – Conception optique – Optique instrumentale & physique – Photométrie & Radiométrie – Traitement du signal – Électromagnétisme – Polarisation – Machine Learning – Optique non-linéaire – Interférométrie astronomique – Colorimétrie">
-              Relevant courses: Lasers – Semiconductors – Quantum mechanics – C – Optical Design – Instrumental & Physical Optics – Photometry & Radiometry – Signal Processing – Electromagnetism – Polarisation – Machine Learning – Non-linear Optics – Astronomical Interferometry – Colorimetry
-            </span>
-          </div>
-          
-          <div class="timeline-item">
-            <strong data-en="Sept. 2020 – July 2022" data-fr="Sept. 2020 – Juillet 2022">Sept. 2020 – July 2022</strong><br />
-            <a href="https://lycee-poincare.fr/les-classes-preparatoires-cpge/" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               data-en="Lycée Henri Poincaré (Nancy, France)"
-               data-fr="Lycée Henri Poincaré (Nancy, France)">
-              Lycée Henri Poincaré (Nancy, France)
-            </a><br />
-            <span data-en="PCSI/PC, Classes préparatoires"
-                  data-fr="PCSI/PC, Classes préparatoires">
-              PCSI/PC, Classes préparatoires
-            </span><br />
-            <span data-en="Two-year intensive preparation for competitive entrance exams to top French engineering schools"
-                  data-fr="Préparation intensive de deux ans pour les concours d'entrée aux grandes écoles d'ingénieurs françaises">
-              Two-year intensive preparation for competitive entrance exams to top French engineering schools
-            </span><br />
-            <span data-en="Courses: Physics – Chemistry – Mathematics – Computer Science"
-                  data-fr="Cours : Physique – Chimie – Mathématiques – Informatique">
-              Courses: Physics – Chemistry – Mathematics – Computer Science
-            </span>
-          </div>
-          
-          <div class="timeline-item">
-            <strong data-en="Oct. 2013 – Sept. 2020" data-fr="Oct. 2013 – Sept. 2020">Oct. 2013 – Sept. 2020</strong><br />
-            <a href="https://prytanee.sn/" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               data-en="Prytanée Militaire de Saint-Louis (Senegal)"
-               data-fr="Prytanée Militaire de Saint-Louis (Sénégal)">
-              Prytanée Militaire de Saint-Louis (Senegal)
-            </a><br />
-            <span data-en="High school diploma, Science major"
-                  data-fr="Baccalauréat, série Scientifique">
-              High school diploma, Science major
-            </span><br />
-            <span data-en="Top national military & academic school, 25th/~3,000"
-                  data-fr="École militaire et académique nationale d'excellence, 25e/~3.000">
-              Top national military & academic school, 25th/~3,000
-            </span>
-          </div>
+        <div class="g-row phd">
+          <div class="g-label"><b><span class="en">PhD, CEA SPEC / LEPO</span><span class="fr">Thèse, CEA SPEC / LEPO</span></b><span class="g-sub"><span class="en">Oct. 2025 – present</span><span class="fr">Oct. 2025 – en cours</span></span></div>
+          <div class="g-track"><div class="g-bar ongoing" style="left:82.14%; width:16.91%;"></div></div>
         </div>
-      </section>
-
-      <!-- ============================================================
-     FRISE CHRONOLOGIQUE – à coller dans #academic-cv,
-     juste après <h2>…Academic Curriculum Vitae</h2>
-     Bilingue : utilise data-en / data-fr (compatible avec ton bouton FR/EN)
-     Échelle : sept. 2020 → déc. 2026 (76 mois), 1 mois = 1,3158 %
-     ============================================================ -->
-
-<style>
-  .frise { margin: 1rem 0 2rem; }
-  .frise-scroll { overflow-x: auto; padding-bottom: .5rem; }
-  .frise-inner { min-width: 1000px; }
-  .frise-body { position: relative; padding-top: 1.6rem; }
-
-  /* Repères annuels (rentrée de septembre) */
-  .frise-gl { position: absolute; top: 0; bottom: 0; width: 1px; background: #dfe3e8; }
-  .frise-gl span {
-    position: absolute; top: 0; left: 5px;
-    font-size: .75rem; font-weight: 600; color: var(--primary, #1d3557);
-  }
-
-  .frise-group { position: relative; margin-bottom: 1.1rem; }
-  .frise-group-title {
-    font-size: .8rem; font-weight: 700; color: var(--primary, #1d3557);
-    margin: 0 0 .35rem; position: relative; z-index: 2;
-  }
-  .frise-lane { position: relative; height: 34px; margin-bottom: 6px; }
-
-  .frise-bar {
-    position: absolute; top: 0; height: 100%;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 0 10px; box-sizing: border-box; overflow: hidden;
-    border-radius: 4px; color: #fff; line-height: 1.15;
-    background: var(--secondary, #457b9d);
-    z-index: 1;
-  }
-  .frise-bar .t { font-size: .78rem; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
-  .frise-bar .d { font-size: .68rem; opacity: .85; white-space: nowrap; }
-
-  .frise-pro   { background: var(--primary, #1d3557); }
-  .frise-phd   { background: #c8553d; }
-  /* Poste en cours : extrémité en flèche */
-  .frise-now   { border-radius: 4px 0 0 4px; padding-right: 18px;
-                 clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
-
-  /* Barre trop courte pour son texte : libellé à gauche */
-  .frise-bar.frise-short { overflow: visible; padding: 0; }
-  .frise-bar.frise-short .out {
-    position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%);
-    white-space: nowrap; text-align: right; color: var(--primary, #1d3557);
-    font-size: .78rem; font-weight: 600; line-height: 1.15;
-  }
-  .frise-bar.frise-short .out small { display: block; font-size: .68rem; font-weight: 400; color: #555; }
-
-  /* Jalons (communications) */
-  .frise-ms { position: absolute; top: 50%; transform: translate(-100%, -50%);
-              display: flex; align-items: center; gap: 7px; white-space: nowrap;
-              font-size: .74rem; color: var(--text, #333); z-index: 1; }
-  .frise-ms i { width: 11px; height: 11px; border-radius: 50%; background: var(--secondary, #457b9d);
-                border: 2px solid #fff; box-shadow: 0 0 0 1px var(--secondary, #457b9d); flex: none; }
-  .frise-ms.award i { background: #c8553d; box-shadow: 0 0 0 1px #c8553d; }
-  .frise-ms b { font-weight: 600; }
-
-  .frise-note { font-size: .85rem; color: #555; margin: .6rem 0 0; }
-</style>
-
-<div class="frise">
-  <div class="frise-scroll">
-    <div class="frise-inner">
-      <div class="frise-body">
-
-        <!-- repères annuels -->
-        <div class="frise-gl" style="left:0%"><span>2020</span></div>
-        <div class="frise-gl" style="left:15.79%"><span>2021</span></div>
-        <div class="frise-gl" style="left:31.58%"><span>2022</span></div>
-        <div class="frise-gl" style="left:47.37%"><span>2023</span></div>
-        <div class="frise-gl" style="left:63.16%"><span>2024</span></div>
-        <div class="frise-gl" style="left:78.95%"><span>2025</span></div>
-        <div class="frise-gl" style="left:94.74%"><span>2026</span></div>
-
-        <!-- FORMATION -->
-        <div class="frise-group">
-          <p class="frise-group-title" data-en="Education" data-fr="Formation">Education</p>
-          <div class="frise-lane">
-            <div class="frise-bar" style="left:0%; width:30.26%;">
-              <span class="t" data-en="CPGE PCSI/PC – Lycée Poincaré" data-fr="CPGE PCSI/PC – Lycée Poincaré">CPGE PCSI/PC – Lycée Poincaré</span>
-              <span class="d" data-en="Sept. 2020 – July 2022" data-fr="Sept. 2020 – Juil. 2022">Sept. 2020 – July 2022</span>
-            </div>
-            <div class="frise-bar" style="left:31.58%; width:47.37%;">
-              <span class="t" data-en="Engineering degree, Optics & Photonics – IOGS" data-fr="Ingénieur Optique & Photonique – IOGS">Engineering degree, Optics & Photonics – IOGS</span>
-              <span class="d" data-en="Sept. 2022 – Sept. 2025" data-fr="Sept. 2022 – Sept. 2025">Sept. 2022 – Sept. 2025</span>
-            </div>
-          </div>
-          <div class="frise-lane">
-            <div class="frise-bar" style="left:47.37%; width:31.58%;">
-              <span class="t" data-en="Dual degree MSc OIVM-AIMA – Univ. Jean Monnet" data-fr="Double diplôme Master OIVM-AIMA – Univ. Jean Monnet">Dual degree MSc OIVM-AIMA – Univ. Jean Monnet</span>
-              <span class="d" data-en="Sept. 2023 – Sept. 2025" data-fr="Sept. 2023 – Sept. 2025">Sept. 2023 – Sept. 2025</span>
-            </div>
-          </div>
+        <div class="g-row work">
+          <div class="g-label"><b><span class="en">Teaching assistant, IOGS</span><span class="fr">Doctorant-enseignant, IOGS</span></b><span class="g-sub"><span class="en">Sept. 2025 – present</span><span class="fr">Sept. 2025 – en cours</span></span></div>
+          <div class="g-track"><div class="g-bar ongoing" style="left:80.95%; width:18.1%;"></div></div>
         </div>
-
-        <!-- EXPÉRIENCE -->
-        <div class="frise-group">
-          <p class="frise-group-title" data-en="Professional experience" data-fr="Expérience professionnelle">Professional experience</p>
-          <div class="frise-lane">
-            <div class="frise-bar frise-pro" style="left:35.53%; width:43.42%;">
-              <span class="t" data-en="Apprentice research engineer – CEA LETI, Grenoble" data-fr="Ingénieur de recherche en apprentissage – CEA LETI, Grenoble">Apprentice research engineer – CEA LETI, Grenoble</span>
-              <span class="d" data-en="Dec. 2022 – Sept. 2025" data-fr="Déc. 2022 – Sept. 2025">Dec. 2022 – Sept. 2025</span>
-            </div>
-            <div class="frise-bar frise-pro frise-now" style="left:78.95%; width:21.05%;">
-              <span class="t" data-en="Teaching assistant – IOGS" data-fr="Doctorant-enseignant – IOGS">Teaching assistant – IOGS</span>
-              <span class="d" data-en="Sept. 2025 – present" data-fr="Sept. 2025 – en cours">Sept. 2025 – present</span>
-            </div>
-          </div>
-          <div class="frise-lane">
-            <div class="frise-bar frise-pro frise-short" style="left:76.32%; width:2.63%;">
-              <span class="out">
-                <span data-en="Research intern – PV-Lab, EPFL" data-fr="Stagiaire chercheur – PV-Lab, EPFL">Research intern – PV-Lab, EPFL</span>
-                <small data-en="Jul. – Sept. 2025" data-fr="Juil. – Sept. 2025">Jul. – Sept. 2025</small>
-              </span>
-            </div>
-            <div class="frise-bar frise-phd frise-now" style="left:80.26%; width:19.74%;">
-              <span class="t" data-en="PhD student – CEA SPEC / LEPO" data-fr="Doctorant – CEA SPEC / LEPO">PhD student – CEA SPEC / LEPO</span>
-              <span class="d" data-en="Oct. 2025 – present" data-fr="Oct. 2025 – en cours">Oct. 2025 – present</span>
-            </div>
-          </div>
+        <div class="g-row work">
+          <div class="g-label"><b><span class="en">Research intern, EPFL</span><span class="fr">Stage de recherche, EPFL</span></b><span class="g-sub"><span class="en">July – Sept. 2025</span><span class="fr">Juil. – sept. 2025</span></span></div>
+          <div class="g-track"><div class="g-bar" style="left:78.57%; width:3.57%;"></div></div>
+        </div>
+        <div class="g-row work">
+          <div class="g-label"><b><span class="en">Apprentice engineer, CEA LETI</span><span class="fr">Apprenti ingénieur, CEA LETI</span></b><span class="g-sub"><span class="en">Dec. 2022 – Sept. 2025</span><span class="fr">Déc. 2022 – sept. 2025</span></span></div>
+          <div class="g-track"><div class="g-bar" style="left:41.67%; width:40.48%;"></div></div>
+        </div>
+        <div class="g-row edu">
+          <div class="g-label"><b><span class="en">MSc OIVM-AIMA, Jean Monnet</span><span class="fr">Master OIVM-AIMA, Jean Monnet</span></b><span class="g-sub"><span class="en">Sept. 2023 – Sept. 2025</span><span class="fr">Sept. 2023 – sept. 2025</span></span></div>
+          <div class="g-track"><div class="g-bar" style="left:52.38%; width:29.76%;"></div></div>
+        </div>
+        <div class="g-row edu">
+          <div class="g-label"><b><span class="en">Engineering degree, IOGS</span><span class="fr">Diplôme d'ingénieur, IOGS</span></b><span class="g-sub"><span class="en">Sept. 2022 – Sept. 2025</span><span class="fr">Sept. 2022 – sept. 2025</span></span></div>
+          <div class="g-track"><div class="g-bar" style="left:38.1%; width:44.05%;"></div></div>
+        </div>
+        <div class="g-row edu">
+          <div class="g-label"><b><span class="en">CPGE PCSI/PC, Nancy</span><span class="fr">CPGE PCSI/PC, Nancy</span></b><span class="g-sub"><span class="en">Sept. 2020 – July 2022</span><span class="fr">Sept. 2020 – juil. 2022</span></span></div>
+          <div class="g-track"><div class="g-bar" style="left:9.52%; width:27.38%;"></div></div>
         </div>
       </div>
-    </div>
-  </div>
 
+      <h3><span class="en">Employment</span><span class="fr">Expérience professionnelle</span></h3>
 
-</div>
-
-      <section>
-        <h3 data-en="🧠 Skills" data-fr="🧠 Compétences">🧠 Skills</h3>
-        <div class="skills-category">
-          <h4 data-en="Languages" data-fr="Langues">Languages</h4>
-          <div class="skills-list">
-            <span class="skill-tag" data-en="English (TOEIC 980/990)" data-fr="Anglais (TOEIC 980/990)">English (TOEIC 980/990)</span>
-            <span class="skill-tag" data-en="French (Native)" data-fr="Français (Langue maternelle)">French (Native)</span>
-            <span class="skill-tag" data-en="Wolof (Native)" data-fr="Wolof (Langue maternelle)">Wolof (Native)</span>
-            <span class="skill-tag" data-en="Spanish (Fluent)" data-fr="Espagnol (Courant)">Spanish (Fluent)</span>
-            <span class="skill-tag" data-en="Arabic (Basic)" data-fr="Arabe (Basique)">Arabic (Basic)</span>
-          </div>
+      <article class="entry">
+        <div class="date"><span class="en">Oct. 2025 – present</span><span class="fr">Oct. 2025 – en cours</span></div>
+        <div>
+          <p class="title"><span class="en">PhD student</span><span class="fr">Doctorant</span></p>
+          <p class="org"><a href="https://iramis.cea.fr/spec/lepo/" target="_blank" rel="noopener noreferrer">CEA IRAMIS, Gif-sur-Yvette, France — DRF / IRAMIS / SPEC / LEPO</a></p>
+          <p class="en"><em>Study of electronic processes in nitride LEDs by electro-emission microscopy.</em> Research on charge injection mechanisms and Auger–Meitner losses in nitride-based LEDs, combining nanoscale investigation of structural defects and alloy disorder with advanced electron and near-field optical microscopy.</p>
+          <p class="fr"><em>Étude des processus électroniques dans les LED nitrures par microscopie d'électro-émission.</em> Travaux sur les mécanismes d'injection de charge et les pertes Auger–Meitner dans les LED à base de nitrures, combinant l'étude à l'échelle nanométrique des défauts structuraux et du désordre d'alliage avec des techniques avancées de microscopie électronique et optique en champ proche.</p>
+          <p class="kw en">Structural defects, nitride materials, LEEM-PEEM (low-energy electron microscopy – photoelectron emission microscopy), Auger–Meitner electrons, LEDs, SNOM (scanning near-field optical microscopy), ultra-high vacuum</p>
+          <p class="kw fr">Défauts structuraux, matériaux nitrures, LEEM-PEEM (microscopie électronique à basse énergie – microscopie de photoémission), électrons Auger–Meitner, LED, SNOM (microscopie optique en champ proche), ultravide</p>
         </div>
-        
-        <div class="skills-category">
-          <h4 data-en="Optics" data-fr="Optique">Optics</h4>
-          <div class="skills-list">
-            <span class="skill-tag" data-en="Microscope : optical and electronic" data-fr="Microscope : optique et électronique">Microscope : optical and electronic</span>
-            <span class="skill-tag" data-en="Lasers" data-fr="Lasers">Lasers</span>
-            <span class="skill-tag" data-en="Polarisation" data-fr="Polarisation">Polarisation</span>
-            <span class="skill-tag" data-en="Interferometry" data-fr="Interférométrie">Interferometry</span>
-            <span class="skill-tag" data-en="Optical fibers" data-fr="Fibres optiques">Optical fibers</span>
-            <span class="skill-tag" data-en="Spatial filtering" data-fr="Filtrage spatial">Spatial filtering</span>
-          </div>
-        </div>
-        
-        <div class="skills-category">
-          <h4 data-en="Programming" data-fr="Programmation">Programming</h4>
-          <div class="skills-list">
-            <span class="skill-tag" data-en="Python (OOP, HMI)" data-fr="Python (POO, IHM)">Python (OOP, HMI)</span>
-            <span class="skill-tag" data-en="MATLAB" data-fr="MATLAB">MATLAB</span>
-            <span class="skill-tag" data-en="C" data-fr="C">C</span>
-          </div>
-        </div>
-        
-        <div class="skills-category">
-          <h4 data-en="Tools" data-fr="Outils">Tools</h4>
-          <div class="skills-list">
-            <span class="skill-tag" data-en="Zemax" data-fr="Zemax">Zemax</span>
-            <span class="skill-tag" data-en="LightTools" data-fr="LightTools">LightTools</span>
-            <span class="skill-tag" data-en="GUI development" data-fr="Développement d'IHM">GUI development</span>
-            <span class="skill-tag" data-en="Optical instrumentation" data-fr="Instrumentation optique">Optical instrumentation</span>
-          </div>
-        </div>
-      </section>
+      </article>
 
-      <section>
-        <h3 data-en="🌍 Volunteering & Experience" data-fr="🌍 Bénévolat & Expérience">🌍 Volunteering & Experience</h3>
-        <ul>
-          <li data-en="Scientific Outreach Project (2023): Contributed to a science popularization workshop on color science for primary school students"
-              data-fr="Projet de médiation scientifique (2023) : Contribution à un atelier de vulgarisation sur la science des couleurs pour élèves du primaire">
-            Scientific Outreach Project (2023): Contributed to a science popularization workshop on color science for primary school students
-          </li>
-          <li data-en="General Advisor, International Office – IOGS (2022–2023): Supported international students with administration, integration, and resource access"
-              data-fr="Conseiller général, Bureau International – IOGS (2022–2023) : Soutien aux étudiants internationaux pour l'administration, l'intégration et l'accès aux ressources">
-            General Advisor, International Office – IOGS (2022–2023): Supported international students with administration, integration, and resource access
-          </li>
-        </ul>
-      </section>
+      <article class="entry">
+        <div class="date"><span class="en">Sept. 2025 – present</span><span class="fr">Sept. 2025 – en cours</span></div>
+        <div>
+          <p class="title"><span class="en">Teaching assistant</span><span class="fr">Doctorant-enseignant</span></p>
+          <p class="org"><a href="https://lense.institutoptique.fr/" target="_blank" rel="noopener noreferrer">Institut d'Optique Graduate School, Palaiseau, France</a></p>
+          <ul class="en">
+            <li>Mathematics &amp; signal processing: tutorials and lab work</li>
+            <li>Semiconductors: tutorials</li>
+            <li>Polarization: lab work with second-year engineering students</li>
+          </ul>
+          <ul class="fr">
+            <li>Mathématiques &amp; signal : TD et TP</li>
+            <li>Semi-conducteurs : TD</li>
+            <li>Polarisation : TP avec les étudiants de 2e année du cycle ingénieur</li>
+          </ul>
+        </div>
+      </article>
 
-      <section>
-        <h3 data-en="📜 Certifications" data-fr="📜 Certifications">📜 Certifications</h3>
-        <ul>
-          <li data-en="TOEIC 980/990 (March 2025) – ETS Global"
-              data-fr="TOEIC 980/990 (Mars 2025) – ETS Global">
-            TOEIC 980/990 (March 2025) – ETS Global
-          </li>
-          <li data-en="PCSL Level 3 – Laser Safety Certification (June 2023) – CEA"
-              data-fr="PCSL Niveau 3 – Certification Sécurité Laser (Juin 2023) – CEA">
-            PCSL Level 3 – Laser Safety Certification (June 2023) – CEA
-          </li>
-          <li data-en="Electrical Clearance – BE Essai (March 2023) – Apave"
-              data-fr="Habilitation Électrique – BE Essai (Mars 2023) – Apave">
-            Electrical Clearance – BE Essai (March 2023) – Apave
-          </li>
-        </ul>
-      </section>
+      <article class="entry">
+        <div class="date"><span class="en">July – Sept. 2025</span><span class="fr">Juil. – sept. 2025</span></div>
+        <div>
+          <p class="title"><span class="en">Research intern</span><span class="fr">Stagiaire de recherche</span></p>
+          <p class="org"><a href="https://www.epfl.ch/labs/pvlab/" target="_blank" rel="noopener noreferrer"><span class="en">Photovoltaics Laboratory (PV-Lab), EPFL, Neuchâtel, Switzerland</span><span class="fr">Laboratoire de photovoltaïque (PV-Lab), EPFL, Neuchâtel, Suisse</span></a></p>
+          <p class="en"><em>Assessing the potential of solar-powered EV charging in Dakar.</em> Analysis of workplace charging scenarios (naive, smart, bidirectional) with city-specific modelling to evaluate PV integration, energy self-sufficiency and scalability, with the aim of maximising solar use for EVs while reducing grid impact and carbon emissions.</p>
+          <p class="fr"><em>Évaluation du potentiel de la recharge solaire des véhicules électriques à Dakar.</em> Analyse de scénarios de recharge sur le lieu de travail (naïf, intelligent, bidirectionnel) par une modélisation propre à la ville, pour évaluer l'intégration photovoltaïque, l'autosuffisance énergétique et le passage à l'échelle, afin de maximiser l'usage du solaire tout en réduisant l'impact sur le réseau et les émissions de carbone.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="date"><span class="en">Dec. 2022 – Sept. 2025</span><span class="fr">Déc. 2022 – sept. 2025</span></div>
+        <div>
+          <p class="title"><span class="en">Apprentice research engineer</span><span class="fr">Ingénieur de recherche en apprentissage</span></p>
+          <p class="org">CEA LETI, Grenoble, France — DRT / DOPT / SNAP / LITE</p>
+          <p class="en"><em>Integration, control and testing of innovative photometric instruments.</em> Development of new characterisation methods for GaN-on-Si microLED microdisplays intended for VR/AR applications.</p>
+          <p class="fr"><em>Intégration, pilotage et test d'instruments de mesure photométriques innovants.</em> Développement de nouvelles méthodes de caractérisation de micro-écrans microLED GaN-sur-Si destinés aux applications VR/AR.</p>
+          <p class="kw en">Semiconductors, Python, optical instrumentation, radiometry, image processing, wafer prober, electro-optical testing, GUI design</p>
+          <p class="kw fr">Semi-conducteurs, Python, instrumentation optique, radiométrie, traitement d'image, testeur sous pointes, tests électro-optiques, conception d'IHM</p>
+        </div>
+      </article>
+
+      <h3><span class="en">Education</span><span class="fr">Formation</span></h3>
+
+      <article class="entry">
+        <div class="date"><span class="en">Sept. 2023 – Sept. 2025</span><span class="fr">Sept. 2023 – sept. 2025</span></div>
+        <div>
+          <p class="title"><span class="en">MSc OIVM-AIMA: Metrology &amp; Modelling (dual degree, Optics/Photonics)</span><span class="fr">Master OIVM-AIMA : métrologie &amp; modélisation (double diplôme, optique/photonique)</span></p>
+          <p class="org"><a href="https://www.univ-st-etienne.fr/fr/formation/master-XB/master-XB/master-optique-image-vision-multimedia-parcours-advanced-imaging-and-material-appearance-metrology-and-modeling-aima-5_09_07_0015_FR.html" target="_blank" rel="noopener noreferrer">Université Jean Monnet, Saint-Étienne, France</a></p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="date"><span class="en">Sept. 2022 – Sept. 2025</span><span class="fr">Sept. 2022 – sept. 2025</span></div>
+        <div>
+          <p class="title"><span class="en">Master of Engineering, Optics and Photonics</span><span class="fr">Diplôme d'ingénieur, optique et photonique</span></p>
+          <p class="org"><a href="https://www.institutoptique.fr/" target="_blank" rel="noopener noreferrer">Institut d'Optique Graduate School – Université Paris-Saclay, Palaiseau, France</a></p>
+          <p class="kw en">Relevant courses: lasers, semiconductors, quantum mechanics, C, optical design, instrumental and physical optics, photometry and radiometry, signal processing, electromagnetism, polarization, machine learning, nonlinear optics, astronomical interferometry, colorimetry</p>
+          <p class="kw fr">Cours suivis : lasers, semi-conducteurs, mécanique quantique, C, conception optique, optique instrumentale et physique, photométrie et radiométrie, traitement du signal, électromagnétisme, polarisation, apprentissage automatique, optique non linéaire, interférométrie astronomique, colorimétrie</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="date"><span class="en">Sept. 2020 – July 2022</span><span class="fr">Sept. 2020 – juil. 2022</span></div>
+        <div>
+          <p class="title"><span class="en">Classes préparatoires PCSI/PC</span><span class="fr">Classes préparatoires PCSI/PC</span></p>
+          <p class="org"><a href="https://lycee-poincare.fr/les-classes-preparatoires-cpge/" target="_blank" rel="noopener noreferrer">Lycée Henri Poincaré, Nancy, France</a></p>
+          <p class="en">Two-year intensive programme in physics, chemistry, mathematics and computer science preparing for the competitive entrance exams to French engineering schools.</p>
+          <p class="fr">Préparation intensive de deux ans (physique, chimie, mathématiques, informatique) aux concours des grandes écoles d'ingénieurs.</p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="date"><span class="en">Oct. 2013 – Sept. 2020</span><span class="fr">Oct. 2013 – sept. 2020</span></div>
+        <div>
+          <p class="title"><span class="en">High school diploma, science track</span><span class="fr">Baccalauréat scientifique</span></p>
+          <p class="org"><a href="https://prytanee.sn/" target="_blank" rel="noopener noreferrer"><span class="en">Prytanée Militaire de Saint-Louis, Senegal</span><span class="fr">Prytanée militaire de Saint-Louis, Sénégal</span></a></p>
+          <p class="en">Selective national military and academic school, admitted 25th out of about 3,000 candidates.</p>
+          <p class="fr">École militaire et académique nationale d'excellence, admis 25e sur environ 3 000 candidats.</p>
+        </div>
+      </article>
+
+      <h3><span class="en">Skills</span><span class="fr">Compétences</span></h3>
+      <h4><span class="en">Languages</span><span class="fr">Langues</span></h4>
+      <ul class="tags">
+        <li><span class="en">French (native)</span><span class="fr">Français (langue maternelle)</span></li>
+        <li><span class="en">Wolof (native)</span><span class="fr">Wolof (langue maternelle)</span></li>
+        <li><span class="en">English (TOEIC 980/990)</span><span class="fr">Anglais (TOEIC 980/990)</span></li>
+        <li><span class="en">Spanish (fluent)</span><span class="fr">Espagnol (courant)</span></li>
+        <li><span class="en">Arabic (basic)</span><span class="fr">Arabe (notions)</span></li>
+      </ul>
+      <h4><span class="en">Microscopy and optics</span><span class="fr">Microscopie et optique</span></h4>
+      <ul class="tags">
+        <li>LEEM-PEEM</li>
+        <li>SNOM</li>
+        <li>AFM</li>
+        <li><span class="en">Optical and electron microscopy</span><span class="fr">Microscopie optique et électronique</span></li>
+        <li>Lasers</li>
+        <li>Polarisation</li>
+        <li><span class="en">Interferometry</span><span class="fr">Interférométrie</span></li>
+        <li><span class="en">Optical fibres</span><span class="fr">Fibres optiques</span></li>
+        <li><span class="en">Spatial filtering</span><span class="fr">Filtrage spatial</span></li>
+      </ul>
+      <h4><span class="en">Programming and tools</span><span class="fr">Programmation et outils</span></h4>
+      <ul class="tags">
+        <li><span class="en">Python (OOP, GUI)</span><span class="fr">Python (POO, IHM)</span></li>
+        <li>MATLAB</li>
+        <li>C</li>
+        <li>Zemax</li>
+        <li>LightTools</li>
+        <li><span class="en">Optical instrumentation</span><span class="fr">Instrumentation optique</span></li>
+      </ul>
+
+      <h3><span class="en">Volunteering</span><span class="fr">Engagement</span></h3>
+      <article class="entry">
+        <div class="date">2023</div>
+        <div>
+          <p class="en"><strong>Science outreach:</strong> contributed to a colour-science workshop for primary school pupils.</p>
+          <p class="fr"><strong>Médiation scientifique :</strong> contribution à un atelier sur la science des couleurs pour des élèves de primaire.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="date">2022 – 2023</div>
+        <div>
+          <p class="en"><strong>General advisor, International Office, IOGS:</strong> supported international students with administration, integration and access to resources.</p>
+          <p class="fr"><strong>Conseiller, Bureau international de l'IOGS :</strong> accompagnement des étudiants internationaux (démarches administratives, intégration, accès aux ressources).</p>
+        </div>
+      </article>
+
+      <h3><span class="en">Certifications</span><span class="fr">Certifications</span></h3>
+      <article class="entry">
+        <div class="date"><span class="en">March 2025</span><span class="fr">Mars 2025</span></div>
+        <div><p>TOEIC 980/990 – ETS Global</p></div>
+      </article>
+      <article class="entry">
+        <div class="date"><span class="en">June 2023</span><span class="fr">Juin 2023</span></div>
+        <div><p><span class="en">PCSL level 3 laser safety certification – CEA</span><span class="fr">PCSL niveau 3, sécurité laser – CEA</span></p></div>
+      </article>
+      <article class="entry">
+        <div class="date"><span class="en">March 2023</span><span class="fr">Mars 2023</span></div>
+        <div><p><span class="en">Electrical clearance BE Essai – Apave</span><span class="fr">Habilitation électrique BE Essai – Apave</span></p></div>
+      </article>
     </section>
 
-    <h2 data-en="📚 Research Publications" data-fr="📚 Publications scientifiques">
-  📚 Research Publications
-</h2>
+    <!-- ===================== RECHERCHE ===================== -->
+    <section class="block" id="research">
+      <h2><span class="en">Publications and talks</span><span class="fr">Publications et communications</span></h2>
 
-<ul>
-  <li>
-    M. Sauty, S. Vassant, N. Rochat, T. Tak,
-    <span style="color: blue; font-weight: bold;">T. Diagne</span>,
-    G. Saïz, C. Weisbuch, J. S. Speck, and L. Douillard,
-    "<em>Correlative imaging of radiative and high-order nonradiative recombination processes of an in operando nitride LED</em>,"
-    <em>Physical Review Applied</em>, 2026.
-    <a href="https://doi.org/10.1103/lx9w-knxx" target="_blank" rel="noopener noreferrer">🔗 DOI</a>
-  </li>
+      <h3 style="margin-top:0"><span class="en">Publications</span><span class="fr">Publications</span></h3>
+      <ol class="refs" reversed>
+        <li>
+          <span class="ttl">Correlative imaging of radiative and high-order nonradiative recombination processes of an in operando nitride LED</span>
+          <span>M. Sauty, S. Vassant, N. Rochat, T. Tak, <span class="me">T. Diagne</span>, G. Saïz, C. Weisbuch, J. S. Speck, L. Douillard</span>
+          <span class="meta"><em>Physical Review Applied</em>, 2026. <a href="https://doi.org/10.1103/lx9w-knxx" target="_blank" rel="noopener noreferrer">doi:10.1103/lx9w-knxx</a></span>
+        </li>
+        <li>
+          <span class="ttl">The potential for PV-powered electric vehicle charging in Dakar, Senegal: an EVPV-Simulator case study</span>
+          <span><span class="me">T. Diagne</span>, N. Jeannin, N. Wyrsch, J. Dumoulin</span>
+          <span class="meta">Zenodo, 2026. <a href="https://doi.org/10.5281/zenodo.21415652" target="_blank" rel="noopener noreferrer">doi:10.5281/zenodo.21415652</a></span>
+        </li>
+      </ol>
 
-  <li>
-    <span style="color: blue; font-weight: bold;">T. Diagne</span>,
-    N. Jeannin, N. Wyrsch, and J. Dumoulin,
-    "<em>The potential for PV-powered electric vehicle charging in Dakar, Senegal: An EVPV-Simulator case study</em>,"
-    Zenodo, 2026.
-    <a href="https://doi.org/10.5281/zenodo.21415652" target="_blank" rel="noopener noreferrer">🔗 DOI</a>
-  </li>
-</ul>
+      <h3><span class="en">Conference presentations</span><span class="fr">Communications en conférence</span></h3>
+      <ol class="refs" reversed>
+        <li>
+          <span class="ttl">
+            <span class="en">Mapping the local power-law exponent of hot-electron emission in an operating blue InGaN/GaN LED: signature of Auger–Meitner processes</span>
+            <span class="fr">Cartographie de l'exposant local en loi de puissance de l'émission d'électrons chauds dans une LED bleue InGaN/GaN en fonctionnement : signature des processus Auger–Meitner</span>
+          </span>
+          <span><span class="me">T. Diagne</span><sup>1</sup>, G. Saiz<sup>1</sup>, S. Vassant<sup>1</sup>, T. Tak<sup>2</sup>, J. S. Speck<sup>2</sup>, L. Douillard<sup>1</sup>, M. Sauty<sup>1</sup></span>
+          <span class="meta">
+            <span class="en">Poster, International Workshop on Nitride Semiconductors (IWN 2026), Kumamoto, Japan, November 2026</span>
+            <span class="fr">Poster, International Workshop on Nitride Semiconductors (IWN 2026), Kumamoto, Japon, novembre 2026</span>
+          </span>
+          <span class="prize"><span class="en">Young Researcher Poster Award</span><span class="fr">Lauréat du Young Researcher Poster Award</span></span>
+          <span class="aff"><sup>1</sup>SPEC, Université Paris-Saclay, CEA-CNRS, Gif-sur-Yvette F-91191, France; <sup>2</sup>Materials Department, University of California, Santa Barbara, CA 93106, USA</span>
+        </li>
+        <li>
+          <span class="ttl">
+            <span class="en">The role of structural defects in charge injection in an InGaN LED revealed by electro-emission</span>
+            <span class="fr">Rôle des défauts structuraux dans l'injection des charges dans une LED InGaN révélé par électro-émission</span>
+          </span>
+          <span><span class="me">T. Diagne</span><sup>1</sup>, G. Saïz<sup>1</sup>, L. Douillard<sup>1</sup>, M. Sauty<sup>1</sup>, T. Tak<sup>2</sup>, J. S. Speck<sup>2</sup></span>
+          <span class="meta">
+            <span class="en">Oral presentation, 6th Junior Symposium of the French Society for Microscopy (SFµ Junior), Valbonne, France, September 2026</span>
+            <span class="fr">Présentation orale, 6e colloque SFµ Junior de la Société française des microscopies, Valbonne, France, septembre 2026</span>
+          </span>
+          <span class="aff"><sup>1</sup>Service de Physique de l'État Condensé (SPEC), Université Paris-Saclay, CEA-CNRS, F-91191 Gif-sur-Yvette, France; <sup>2</sup>Materials Department, University of California, Santa Barbara, CA 93106, USA</span>
+        </li>
+        <li>
+          <span class="ttl">
+            <span class="en">Competition between radiative processes and Auger losses: a local study of operating InGaN LEDs</span>
+            <span class="fr">Compétition entre processus radiatifs et pertes Auger : une étude locale des LED InGaN en fonctionnement</span>
+          </span>
+          <span><span class="me">T. Diagne</span><sup>1</sup>, S. Vassant<sup>1</sup>, G. Saiz<sup>1</sup>, N. Rochat<sup>2</sup>, D. Mariolle<sup>2</sup>, T. Tak<sup>3</sup>, J. S. Speck<sup>3</sup>, L. Douillard<sup>1</sup>, M. Sauty<sup>1</sup></span>
+          <span class="meta">
+            <span class="en">Oral presentation, Forum des Microscopies à Sondes Locales, Saint-Rémy-lès-Chevreuse, France, June 2026</span>
+            <span class="fr">Présentation orale, Forum des Microscopies à Sondes Locales, Saint-Rémy-lès-Chevreuse, France, juin 2026</span>
+          </span>
+          <span class="aff"><sup>1</sup>SPEC, Université Paris-Saclay, CEA-CNRS, Gif-sur-Yvette F-91191, France; <sup>2</sup>CEA, Université Grenoble Alpes, Grenoble, France; <sup>3</sup>Materials Department, University of California, Santa Barbara, CA 93106, USA</span>
+        </li>
+      </ol>
+    </section>
 
+    <!-- ===================== PROJETS ===================== -->
+    <section class="block" id="projects">
+      <h2><span class="en">Academic projects and reports</span><span class="fr">Projets académiques et rapports</span></h2>
 
-<h2 data-en="🎤 Presentations" data-fr="🎤 Présentations">🎤 Presentations</h2>
-<ul>
-  <li
-    data-en="November 2026 — &quot;Mapping the local power-law exponent of hot-electron emission in an operating blue InGaN/GaN LED: signature of Auger–Meitner processes,&quot; <u>poster presentation</u>, International Workshop on Nitride Semiconductors (IWN 2026), Kumamoto, Japan. <strong>🏆 Recipient of the Young Researcher Poster Award.</strong><br><strong style='color:#2563eb;'>T. Diagne</strong><sup>1</sup>, G. Saiz<sup>1</sup>, S. Vassant<sup>1</sup>, T. Tak<sup>2</sup>, J. S. Speck<sup>2</sup>, L. Douillard<sup>1</sup>, M. Sauty<sup>1</sup><br><sup>1</sup>SPEC, Université Paris-Saclay, CEA-CNRS, Gif-sur-Yvette F-91191, France; <sup>2</sup>Materials Department, University of California, Santa Barbara, California 93106, USA"
-    data-fr="Novembre 2026 — &quot;Cartographie de l'exposant local en loi de puissance de l'émission d'électrons chauds dans une LED bleue InGaN/GaN en fonctionnement : signature des processus Auger–Meitner,&quot; <u>présentation poster</u>, International Workshop on Nitride Semiconductors (IWN 2026), Kumamoto, Japon. <strong>🏆 Lauréat du Young Researcher Poster Award.</strong><br><strong style='color:#2563eb;'>T. Diagne</strong><sup>1</sup>, G. Saiz<sup>1</sup>, S. Vassant<sup>1</sup>, T. Tak<sup>2</sup>, J. S. Speck<sup>2</sup>, L. Douillard<sup>1</sup>, M. Sauty<sup>1</sup><br><sup>1</sup>SPEC, Université Paris-Saclay, CEA-CNRS, Gif-sur-Yvette F-91191, France; <sup>2</sup>Materials Department, University of California, Santa Barbara, California 93106, USA">
-    November 2026 — "Mapping the local power-law exponent of hot-electron emission in an operating blue InGaN/GaN LED: signature of Auger–Meitner processes," <u>poster presentation</u>, International Workshop on Nitride Semiconductors (IWN 2026), Kumamoto, Japan. <strong>🏆 Recipient of the Young Researcher Poster Award.</strong><br>
-    <strong style="color:#2563eb;">T. Diagne</strong><sup>1</sup>, G. Saiz<sup>1</sup>, S. Vassant<sup>1</sup>, T. Tak<sup>2</sup>, J. S. Speck<sup>2</sup>, L. Douillard<sup>1</sup>, M. Sauty<sup>1</sup><br>
-    <sup>1</sup>SPEC, Université Paris-Saclay, CEA-CNRS, Gif-sur-Yvette F-91191, France<br>
-    <sup>2</sup>Materials Department, University of California, Santa Barbara, California 93106, USA
-  </li>
-
-  <li
-    data-en="September 2026 — &quot;The role of structural defects in charge injection in an InGaN LED revealed by electro-emission,&quot; <u>poster presentation</u>, 6th Junior Symposium of the French Society for Microscopy (SFµ Junior), Valbonne, France.<br><strong style='color:#2563eb;'>T. Diagne</strong><sup>1</sup>, G. Saïz<sup>1</sup>, L. Douillard<sup>1</sup>, M. Sauty<sup>1</sup>, T. Tak<sup>2</sup>, J. S. Speck<sup>2</sup><br><sup>1</sup>Service de Physique de l'État Condensé (SPEC), Université Paris-Saclay, CEA-CNRS, F-91191 Gif-sur-Yvette, France; <sup>2</sup>Materials Department, University of California, Santa Barbara, California 93106, USA"
-    data-fr="Septembre 2026 — &quot;Rôle des défauts structuraux dans l'injection des charges dans une LED InGaN révélé par électro-émission,&quot; <u>présentation orale</u>, 6e colloque de la Société française des microscopies (SFµ) Junior, Valbonne, France.<br><strong style='color:#2563eb;'>T. Diagne</strong><sup>1</sup>, G. Saïz<sup>1</sup>, L. Douillard<sup>1</sup>, M. Sauty<sup>1</sup>, T. Tak<sup>2</sup>, J. S. Speck<sup>2</sup><br><sup>1</sup>Service de Physique de l'État Condensé (SPEC), Université Paris-Saclay, CEA-CNRS, F-91191 Gif-sur-Yvette, France; <sup>2</sup>Materials Department, University of California, Santa Barbara, California 93106, USA">
-    September 2026 — "The role of structural defects in charge injection in an InGaN LED revealed by electro-emission," <u>oral presentation</u>,6th Junior Symposium of the French Society for Microscopy (SFµ Junior), Valbonne, France.<br>
-    <strong style="color:#2563eb;">T. Diagne</strong><sup>1</sup>, G. Saïz<sup>1</sup>, L. Douillard<sup>1</sup>, M. Sauty<sup>1</sup>, T. Tak<sup>2</sup>, J. S. Speck<sup>2</sup><br>
-    <sup>1</sup>Service de Physique de l'État Condensé (SPEC), Université Paris-Saclay, CEA-CNRS, F-91191 Gif-sur-Yvette, France<br>
-    <sup>2</sup>Materials Department, University of California, Santa Barbara, California 93106, USA
-  </li>
-
-<li
-  data-en="June 2026 — &quot;Competition between radiative processes and Auger losses: a local study of operating InGaN LEDs,&quot; <u>oral presentation</u>, Forum des Microscopies à Sondes Locales, Saint-Rémy-lès-Chevreuse, France.<br><strong style='color:#2563eb;'>T. Diagne</strong><sup>1</sup>, S. Vassant<sup>1</sup>, G. Saiz<sup>1</sup>, Névine Rochat<sup>2</sup>, Denis Mariolle<sup>2</sup>, T. Tak<sup>3</sup>, J. S. Speck<sup>3</sup>, L. Douillard<sup>1</sup>, M. Sauty<sup>1</sup><br><sup>1</sup>Service de Physique de l'État Condensé (SPEC), Université Paris-Saclay, CEA-CNRS, Gif-sur-Yvette F-91191, France; <sup>2</sup>CEA, Université Grenoble Alpes, Grenoble, France; <sup>3</sup>Materials Department, University of California, Santa Barbara, California 93106, USA"
-  
-  data-fr="Juin 2026 — &quot;Compétition entre processus radiatifs et pertes Auger : une étude locale des LED InGaN en fonctionnement,&quot; <u>présentation orale</u>, Forum des Microscopies à Sondes Locales, Saint-Rémy-lès-Chevreuse, France.<br><strong style='color:#2563eb;'>T. Diagne</strong><sup>1</sup>, S. Vassant<sup>1</sup>, G. Saiz<sup>1</sup>, Névine Rochat<sup>2</sup>, Denis Mariolle<sup>2</sup>, T. Tak<sup>3</sup>, J. S. Speck<sup>3</sup>, L. Douillard<sup>1</sup>, M. Sauty<sup>1</sup><br><sup>1</sup>Service de Physique de l'État Condensé (SPEC), Université Paris-Saclay, CEA-CNRS, Gif-sur-Yvette F-91191, France; <sup>2</sup>CEA, Université Grenoble Alpes, Grenoble, France; <sup>3</sup>Materials Department, University of California, Santa Barbara, California 93106, USA">
-
-  June 2026 — "Competition between radiative processes and Auger losses: a local study of operating InGaN LEDs," <u>oral presentation</u>, Forum des Microscopies à Sondes Locales, Saint-Rémy-lès-Chevreuse, France.<br>
-  <strong style="color:#2563eb;">T. Diagne</strong><sup>1</sup>, S. Vassant<sup>1</sup>, G. Saiz<sup>1</sup>, Névine Rochat<sup>2</sup>, Denis Mariolle<sup>2</sup>, T. Tak<sup>3</sup>, J. S. Speck<sup>3</sup>, L. Douillard<sup>1</sup>, M. Sauty<sup>1</sup><br>
-  <sup>1</sup>Service de Physique de l'État Condensé (SPEC), Université Paris-Saclay, CEA-CNRS, Gif-sur-Yvette F-91191, France<br>
-  <sup>2</sup>CEA, Université Grenoble Alpes, Grenoble, France<br>
-  <sup>3</sup>Materials Department, University of California, Santa Barbara, California 93106, USA
-</li>
-
-</ul>
-
-      <h2 data-en="🧪 Academic Projects" data-fr="🧪 Projets Académiques">🧪 Academic Projects</h2>
-
-      <!-- Password Prompt (hidden by default) -->
-      <div id="password-prompt" style="display: none; background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 20px 0; text-align: center;">
-        <h4 data-en="Document Access" data-fr="Accès aux Documents">Document Access</h4>
-        <p data-en="Please enter the password to download project reports:" data-fr="Veuillez entrer le mot de passe pour télécharger les rapports de projet :">Please enter the password to download project reports:</p>
-        <div style="display: flex; justify-content: center; align-items: center; margin-bottom: 10px;">
-          <input type="password" id="document-password" 
-                 data-placeholder-en="Enter access password"
-                 data-placeholder-fr="Entrez le mot de passe"
-                 placeholder="Enter access password" 
-                 style="padding: 10px; border: 1px solid #ddd; border-radius: 4px; width: 200px; margin-right: 10px;">
-          <button id="togglePassword" 
-                  style="padding: 10px 15px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer;"
-                  data-en="Show"
-                  data-fr="Afficher">
-            Show
-          </button>
-        </div>
-        <button onclick="checkPassword()" 
-                style="padding: 10px 15px; background: #1d3557; color: white; border: none; border-radius: 4px; cursor: pointer;"
-                data-en="Submit"
-                data-fr="Valider">
-          Submit
-        </button>
-        <p id="password-error" style="color: red; margin-top: 10px; display: none;" 
-           data-en="Incorrect password. Please try again."
-           data-fr="Mot de passe incorrect. Veuillez réessayer.">
-          Incorrect password. Please try again.
+      <div id="password-prompt" role="region" aria-labelledby="pw-label">
+        <p id="pw-label">
+          <span class="en">Some reports are restricted. Enter the access password to download them.</span>
+          <span class="fr">Certains rapports sont en accès restreint. Entrez le mot de passe pour les télécharger.</span>
         </p>
+        <div class="pw-row">
+          <input type="password" id="document-password" autocomplete="off" data-placeholder-en="Access password" data-placeholder-fr="Mot de passe" placeholder="Access password">
+          <button type="button" class="btn" id="toggle-password"><span class="en">Show</span><span class="fr">Afficher</span></button>
+          <button type="button" class="btn" id="submit-password"><span class="en">Unlock reports</span><span class="fr">Débloquer les rapports</span></button>
+        </div>
+        <p id="password-error"><span class="en">Wrong password. Check it and try again.</span><span class="fr">Mot de passe incorrect. Vérifiez-le et réessayez.</span></p>
       </div>
-      
-      <div class="project-grid">
-  <!-- Nouveau projet: PV Lab EPFL Internship -->
-  <div class="project-card">
-    <h4 data-en="Solar-Powered EV Charging in Dakar (English)" data-fr="Recharge Solaire pour VE à Dakar (Anglais)">Solar-Powered EV Charging in Dakar (English)</h4>
-    <p><strong data-en="Internship:" data-fr="Stage :">Internship:</strong> 
-      <a href="https://www.epfl.ch/labs/pvlab/" target="_blank" rel="noopener noreferrer">Photovoltaic Lab at EPFL</a></p>
-    <p data-en="Assessing the potential of solar-powered EV charging stations in Dakar through workplace-based charging scenarios analysis" 
-       data-fr="Évaluation du potentiel des stations de recharge solaires pour véhicules électriques à Dakar via l'analyse de scénarios de recharge en milieu professionnel">
-      Assessing the potential of solar-powered EV charging stations in Dakar through workplace-based charging scenarios analysis
-    </p>
-    <a href="Talla_DIAGNE_RapportStage (1).pdf"
-   class="download-btn"
-   download
-   data-en="Download Report"
-   data-fr="Télécharger le Rapport">
-  Download Report
-</a>
 
-  </div>
-  
-  <!-- Rapport 3A - Sans mot de passe -->
-  <div class="project-card">
-    <h4 data-en="Apprenticeship report, 3rd year (English)" data-fr="Rapport d'apprentissage, 3ème année (Anglais)">Apprenticeship report, 3rd year (English)</h4>
-    <p data-en="Integration, piloting and testing of innovative photometric measuring instruments" data-fr="Intégration, pilotage et test d'instruments de mesure photométriques innovants">Integration, piloting and testing of innovative photometric measuring instruments</p>
-    <a href="Rapport_de_fin_de_2_e_année__1_.pdf" class="download-btn" download
-       data-en="Download Report"
-       data-fr="Télécharger le Rapport">
-      Download Report
-    </a>
-  </div>
-        <!-- Autres rapports - Avec cadenas et mot de passe -->
-        <div class="project-card">
-          <h4 data-en="Apprenticeship report, 2nd year (French) 🔒" data-fr="Rapport d'apprentissage, 2ème année (Français) 🔒">Apprenticeship report, 2nd year (French) 🔒</h4>
-          <p data-en="Integration, piloting and testing of innovative photometric measuring instruments" data-fr="Intégration, pilotage et test d'instruments de mesure photométriques innovants">Integration, piloting and testing of innovative photometric measuring instruments</p>
-          <a href="#" class="download-btn" data-pdf="Talla%20DIAGNE%20_%20Rapport_2A.pdf"
-             data-en="Download Report"
-             data-fr="Télécharger le Rapport">
-            Download Report
-          </a>
+      <div class="project">
+        <div>
+          <h4><span class="en">Solar-powered EV charging in Dakar</span><span class="fr">Recharge solaire des véhicules électriques à Dakar</span></h4>
+          <p class="meta"><span class="en">Internship report, PV-Lab EPFL, in English</span><span class="fr">Rapport de stage, PV-Lab EPFL, en anglais</span></p>
+          <p><span class="en">Potential of solar-powered EV charging stations in Dakar, based on workplace charging scenarios.</span><span class="fr">Potentiel des stations de recharge solaires à Dakar à partir de scénarios de recharge sur le lieu de travail.</span></p>
         </div>
-        
-        <div class="project-card">
-          <h4 data-en="Apprenticeship report, 1st year (French) 🔒" data-fr="Rapport d'apprentissage, 1ère année (Français) 🔒">Apprenticeship report, 1st year (French) 🔒</h4>
-          <p data-en="Integration, piloting and testing of innovative photometric measuring instruments" data-fr="Intégration, pilotage et test d'instruments de mesure photométriques innovants">Integration, piloting and testing of innovative photometric measuring instruments</p>
-          <a href="#" class="download-btn" data-pdf="Talla%20DIAGNE%20_%20Rapport_1A.pdf"
-             data-en="Download Report"
-             data-fr="Télécharger le Rapport">
-            Download Report
-          </a>
+        <a class="btn" href="Talla_DIAGNE_RapportStage%20(1).pdf" download><span class="en">Download PDF</span><span class="fr">Télécharger le PDF</span></a>
+      </div>
+
+      <div class="project">
+        <div>
+          <h4><span class="en">Apprenticeship report, 3rd year</span><span class="fr">Rapport d'apprentissage, 3e année</span></h4>
+          <p class="meta"><span class="en">CEA LETI, in English</span><span class="fr">CEA LETI, en anglais</span></p>
+          <p><span class="en">Integration, control and testing of innovative photometric instruments.</span><span class="fr">Intégration, pilotage et test d'instruments de mesure photométriques innovants.</span></p>
         </div>
-        
-        <div class="project-card">
-          <h4 data-en="Fluorescence Spectroscopy (French) 🔒" data-fr="Spectroscopie de Fluorescence (Français) 🔒">Fluorescence Spectroscopy (French) 🔒</h4>
-          <p><strong data-en="Collaboration:" data-fr="Collaboration :">Collaboration:</strong> 
-            <span data-en="Saint-Etienne Hospital" data-fr="Hôpital de Saint-Étienne">Saint-Etienne Hospital</span></p>
-          <p data-en="Research on actinic keratosis detection using fluorescence spectroscopy techniques" data-fr="Recherche sur la détection des kératoses actiniques par spectroscopie de fluorescence">Research on actinic keratosis detection using fluorescence spectroscopy techniques</p>
-          <a href="#" class="download-btn" data-pdf="Fluorescence%20spectroscopy%20for%20actinic%20keratosis_DIAGNE_LANNEAU.pdf"
-             data-en="Download Report"
-             data-fr="Télécharger le Rapport">
-            Download Report
-          </a>
+        <a class="btn" href="Rapport_de_fin_de_2_e_ann%C3%A9e__1_.pdf" download><span class="en">Download PDF</span><span class="fr">Télécharger le PDF</span></a>
+      </div>
+
+      <div class="project">
+        <div>
+          <h4><span class="en">Apprenticeship report, 2nd year</span><span class="fr">Rapport d'apprentissage, 2e année</span><span class="lock"><span class="en">restricted</span><span class="fr">restreint</span></span></h4>
+          <p class="meta"><span class="en">CEA LETI, in French</span><span class="fr">CEA LETI, en français</span></p>
+          <p><span class="en">Integration, control and testing of innovative photometric instruments.</span><span class="fr">Intégration, pilotage et test d'instruments de mesure photométriques innovants.</span></p>
         </div>
-        
-        <div class="project-card">
-          <h4 data-en="Brain MRI Classification (English) 🔒" data-fr="Classification d'IRM Cérébrales (Anglais) 🔒">Brain MRI Classification (English) 🔒</h4>
-          <p><strong data-en="Techniques:" data-fr="Techniques :">Techniques:</strong> 
-            <span data-en="PCA & k-NN machine learning" data-fr="Apprentissage automatique PCA & k-NN">PCA & k-NN machine learning</span></p>
-          <p data-en="Development of classification algorithms for brain MRIs using dimensionality reduction and nearest neighbor methods" data-fr="Développement d'algorithmes de classification pour IRM cérébrales utilisant la réduction de dimension et les méthodes des plus proches voisins">Development of classification algorithms for brain MRIs using dimensionality reduction and nearest neighbor methods</p>
-          <a href="#" class="download-btn" data-pdf="Brain%20MRIs%20classification%20using%20machine%20learning_Talla%20DIAGNE.pdf"
-             data-en="Download Report"
-             data-fr="Télécharger le Rapport">
-            Download Report
-          </a>
+        <a class="btn protected" href="#password-prompt" data-pdf="Talla%20DIAGNE%20_%20Rapport_2A.pdf"><span class="en">Download PDF</span><span class="fr">Télécharger le PDF</span></a>
+      </div>
+
+      <div class="project">
+        <div>
+          <h4><span class="en">Apprenticeship report, 1st year</span><span class="fr">Rapport d'apprentissage, 1re année</span><span class="lock"><span class="en">restricted</span><span class="fr">restreint</span></span></h4>
+          <p class="meta"><span class="en">CEA LETI, in French</span><span class="fr">CEA LETI, en français</span></p>
+          <p><span class="en">Integration, control and testing of innovative photometric instruments.</span><span class="fr">Intégration, pilotage et test d'instruments de mesure photométriques innovants.</span></p>
         </div>
-        
-        <div class="project-card">
-          <h4 data-en="Metalens Design (English) 🔒" data-fr="Conception de Metalens (Anglais) 🔒">Metalens Design (English) 🔒</h4>
-          <p><strong data-en="Collaboration:" data-fr="Collaboration :">Collaboration:</strong>
-            <a href="https://www.st.com/content/st_com/en.html" target="_blank" rel="noopener noreferrer">STMicroelectronics</a></p>
-          <p data-en="Design and optimization of metalenses for advanced optical applications" data-fr="Conception et optimisation de metalenses pour applications optiques avancées">Design and optimization of metalenses for advanced optical applications</p>
-          <a href="#" class="download-btn" data-pdf="Metalens%20design_GOHIER_DIAGNE.pdf"
-             data-en="Download Report"
-             data-fr="Télécharger le Rapport">
-            Download Report
-          </a>
+        <a class="btn protected" href="#password-prompt" data-pdf="Talla%20DIAGNE%20_%20Rapport_1A.pdf"><span class="en">Download PDF</span><span class="fr">Télécharger le PDF</span></a>
+      </div>
+
+      <div class="project">
+        <div>
+          <h4><span class="en">Fluorescence spectroscopy for actinic keratosis</span><span class="fr">Spectroscopie de fluorescence et kératoses actiniques</span><span class="lock"><span class="en">restricted</span><span class="fr">restreint</span></span></h4>
+          <p class="meta"><span class="en">With Saint-Étienne University Hospital, in French</span><span class="fr">Avec le CHU de Saint-Étienne, en français</span></p>
+          <p><span class="en">Detection of actinic keratosis using fluorescence spectroscopy.</span><span class="fr">Détection des kératoses actiniques par spectroscopie de fluorescence.</span></p>
         </div>
-        
-        <div class="project-card">
-          <h4 data-en="Head-Up Display (French) 🔒" data-fr="Affichage Tête Haute (Français) 🔒">Head-Up Display (French) 🔒</h4>
-          <p><strong data-en="Tools:" data-fr="Outils :">Tools:</strong> 
-            <span data-en="Zemax" data-fr="Zemax">Zemax</span></p>
-          <p data-en="Optical design and optimization of head-up display systems" data-fr="Conception optique et optimisation de systèmes d'affichage tête haute">Optical design and optimization of head-up display systems</p>
-          <a href="#" class="download-btn" data-pdf="Talla_DIAGNE___Head-Up%20Display%20design%20%26%20optimization%20%E2%80%93%20Zemax.pdf"
-             data-en="Download Report"
-             data-fr="Télécharger le Rapport">
-            Download Report
-          </a>
+        <a class="btn protected" href="#password-prompt" data-pdf="Fluorescence%20spectroscopy%20for%20actinic%20keratosis_DIAGNE_LANNEAU.pdf"><span class="en">Download PDF</span><span class="fr">Télécharger le PDF</span></a>
+      </div>
+
+      <div class="project">
+        <div>
+          <h4><span class="en">Brain MRI classification</span><span class="fr">Classification d'IRM cérébrales</span><span class="lock"><span class="en">restricted</span><span class="fr">restreint</span></span></h4>
+          <p class="meta"><span class="en">PCA and k-NN, in English</span><span class="fr">ACP et k-NN, en anglais</span></p>
+          <p><span class="en">Classification of brain MRIs using dimensionality reduction and nearest-neighbour methods.</span><span class="fr">Classification d'IRM cérébrales par réduction de dimension et méthode des plus proches voisins.</span></p>
         </div>
-        
-        <div class="project-card">
-          <h4 data-en="Anomalous Diffusion (French) 🔒" data-fr="Diffusion Anormale (Français) 🔒">Anomalous Diffusion (French) 🔒</h4>
-          <p><strong data-en="Collaboration:" data-fr="Collaboration :">Collaboration:</strong> 
-             <a href="https://ilm.univ-lyon1.fr/index.php?option=com_content&view=article&id=60" target="_blank" rel="noopener noreferrer">Institut Lumière-Matière (Lyon)</a></p>
-          <p data-en="Experimental study of light diffusion in Pierre Soulages' stained glass windows" data-fr="Étude expérimentale de la diffusion lumineuse dans les vitraux de Pierre Soulages">Experimental study of light diffusion in Pierre Soulages' stained glass windows</p>
-          <a href="#" class="download-btn" data-pdf="Diffusion%20anormale%20dans%20les%20vitraux%20de%20Pierre%20Soulages_DIAGNE_TRAYNARD.pdf"
-             data-en="Download Report"
-             data-fr="Télécharger le Rapport">
-            Download Report
-          </a>
+        <a class="btn protected" href="#password-prompt" data-pdf="Brain%20MRIs%20classification%20using%20machine%20learning_Talla%20DIAGNE.pdf"><span class="en">Download PDF</span><span class="fr">Télécharger le PDF</span></a>
+      </div>
+
+      <div class="project">
+        <div>
+          <h4><span class="en">Metalens design</span><span class="fr">Conception de métalentilles</span><span class="lock"><span class="en">restricted</span><span class="fr">restreint</span></span></h4>
+          <p class="meta"><span class="en">With</span><span class="fr">Avec</span> <a href="https://www.st.com/" target="_blank" rel="noopener noreferrer">STMicroelectronics</a><span class="en">, in English</span><span class="fr">, en anglais</span></p>
+          <p><span class="en">Design and optimisation of metalenses for advanced optical applications.</span><span class="fr">Conception et optimisation de métalentilles pour des applications optiques avancées.</span></p>
         </div>
+        <a class="btn protected" href="#password-prompt" data-pdf="Metalens%20design_GOHIER_DIAGNE.pdf"><span class="en">Download PDF</span><span class="fr">Télécharger le PDF</span></a>
+      </div>
+
+      <div class="project">
+        <div>
+          <h4><span class="en">Head-up display</span><span class="fr">Affichage tête haute</span><span class="lock"><span class="en">restricted</span><span class="fr">restreint</span></span></h4>
+          <p class="meta"><span class="en">Zemax, in French</span><span class="fr">Zemax, en français</span></p>
+          <p><span class="en">Optical design and optimisation of a head-up display.</span><span class="fr">Conception optique et optimisation d'un affichage tête haute.</span></p>
+        </div>
+        <a class="btn protected" href="#password-prompt" data-pdf="Talla_DIAGNE___Head-Up%20Display%20design%20%26%20optimization%20%E2%80%93%20Zemax.pdf"><span class="en">Download PDF</span><span class="fr">Télécharger le PDF</span></a>
+      </div>
+
+      <div class="project">
+        <div>
+          <h4><span class="en">Anomalous diffusion in Pierre Soulages' stained glass</span><span class="fr">Diffusion anormale dans les vitraux de Pierre Soulages</span><span class="lock"><span class="en">restricted</span><span class="fr">restreint</span></span></h4>
+          <p class="meta"><span class="en">With</span><span class="fr">Avec</span> <a href="https://ilm.univ-lyon1.fr/index.php?option=com_content&amp;view=article&amp;id=60" target="_blank" rel="noopener noreferrer">Institut Lumière Matière (Lyon)</a><span class="en">, in French</span><span class="fr">, en français</span></p>
+          <p><span class="en">Experimental study of light scattering in Pierre Soulages' stained glass windows.</span><span class="fr">Étude expérimentale de la diffusion de la lumière dans les vitraux de Pierre Soulages.</span></p>
+        </div>
+        <a class="btn protected" href="#password-prompt" data-pdf="Diffusion%20anormale%20dans%20les%20vitraux%20de%20Pierre%20Soulages_DIAGNE_TRAYNARD.pdf"><span class="en">Download PDF</span><span class="fr">Télécharger le PDF</span></a>
       </div>
     </section>
 
-    <!-- Contact Page -->
-    <section id="contact" class="page">
-      <h2 data-en="📇 Contact Information" data-fr="📇 Informations de Contact">📇 Contact Information</h2>
-      
-      <section>
-        <h3 data-en="Direct Contact" data-fr="Contact Direct">Direct Contact</h3>
-        <p><strong data-en="Email:" data-fr="Email :">Email:</strong> <a href="mailto:talla.diagne@institutoptique.fr">talla.diagne@cea.fr</a></p>
-        <p><strong data-en="Location:" data-fr="Localisation :">Location:</strong> <span data-en="Palaiseau, France" data-fr="Gif-sur-Yvette, France">Gif-sur-Yvette, France</span></p>
-      </section>
-
-      <section>
-        <h3 data-en="Academic Profiles" data-fr="Profils Académiques">Academic Profiles</h3>
-        <ul>
-          <li><a href="https://www.linkedin.com/in/talla-diagne-29266819b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://github.com/talladiagne" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        </ul>
-      </section>
-
-      <section>
-        <h3 data-en="References" data-fr="Références">References</h3>
-        <p data-en="Available upon request. Please contact me via email." data-fr="Disponibles sur demande. Veuillez me contacter par email.">Available upon request. Please contact me via email.</p>
-      </section>
+    <!-- ===================== CONTACT ===================== -->
+    <section class="block contact" id="contact">
+      <h2>Contact</h2>
+      <dl>
+        <dt>Email</dt>
+        <dd><a href="mailto:talla.diagne@cea.fr">talla.diagne@cea.fr</a></dd>
+        <dt><span class="en">Location</span><span class="fr">Lieu</span></dt>
+        <dd>Gif-sur-Yvette, France</dd>
+        <dt><span class="en">Profiles</span><span class="fr">Profils</span></dt>
+        <dd><a href="https://www.linkedin.com/in/talla-diagne-29266819b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>, <a href="https://github.com/talladiagne" target="_blank" rel="noopener noreferrer">GitHub</a></dd>
+        <dt><span class="en">References</span><span class="fr">Références</span></dt>
+        <dd><span class="en">Available on request by email.</span><span class="fr">Disponibles sur demande par email.</span></dd>
+      </dl>
     </section>
   </main>
 
   <footer>
-    <p data-en="© 2025 Talla DIAGNE | Academic Portfolio" data-fr="© 2025 Talla DIAGNE | Portfolio Académique">© 2025 Talla DIAGNE | Academic Portfolio</p>
-    <p data-en="Last updated: June 2025" data-fr="Dernière mise à jour : Juin 2025">Last updated: June 2025</p>
+    <p>© 2025–2026 Talla Diagne</p>
+    <p><span class="en">Last updated: December 2026</span><span class="fr">Dernière mise à jour : décembre 2026</span></p>
   </footer>
 
   <script>
-    // Page navigation system
-    document.addEventListener('DOMContentLoaded', function() {
-      // Show academic CV by default
-      document.querySelector('.page.active').classList.remove('active');
-      document.getElementById('academic-cv').classList.add('active');
-      
-      // Handle navigation clicks
-      document.querySelectorAll('nav a').forEach(link => {
-        link.addEventListener('click', function(e) {
-          e.preventDefault();
-          
-          // Remove active class from all nav links and pages
-          document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-          document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
-          
-          // Add active class to clicked link and corresponding page
-          this.classList.add('active');
-          const target = this.getAttribute('href').substring(1);
-          document.getElementById(target).classList.add('active');
-          
-          // Smooth scroll to top
-          window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-          });
+    (function () {
+      /* ---------- Langue ---------- */
+      const root = document.documentElement;
+      const langBtn = document.getElementById('lang-btn');
+
+      function setLang(lang) {
+        root.lang = lang;
+        langBtn.textContent = lang === 'en' ? 'FR' : 'EN';
+        langBtn.setAttribute('aria-label', lang === 'en' ? 'Passer en français' : 'Switch to English');
+        document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+          el.placeholder = el.getAttribute('data-placeholder-' + lang);
         });
-      });
-      
-      // Handle initial hash in URL
-      if (window.location.hash) {
-        const targetLink = document.querySelector(`nav a[href="${window.location.hash}"]`);
-        if (targetLink) {
-          targetLink.click();
-        }
+        document.title = lang === 'en' ? 'Talla DIAGNE | Academic Portfolio' : 'Talla DIAGNE | Portfolio académique';
+      }
+      langBtn.addEventListener('click', () => setLang(root.lang === 'en' ? 'fr' : 'en'));
+
+      // Langue initiale : ?lang=fr dans l'URL, sinon anglais
+      const urlLang = new URLSearchParams(location.search).get('lang');
+      setLang(urlLang === 'fr' ? 'fr' : 'en');
+
+      /* ---------- Navigation : section active ---------- */
+      const navLinks = document.querySelectorAll('nav a');
+      const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href')));
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+            }
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        sections.forEach(s => s && obs.observe(s));
       }
 
-      // Password toggle functionality
-      const togglePassword = document.getElementById('togglePassword');
-      if (togglePassword) {
-        togglePassword.addEventListener('click', function(e) {
-          e.preventDefault();
-          const passwordInput = document.getElementById('document-password');
-          if (passwordInput.type === 'password') {
-            passwordInput.type = 'text';
-            this.textContent = this.getAttribute('data-en') === 'Show' ? 'Hide' : 'Masquer';
-          } else {
-            passwordInput.type = 'password';
-            this.textContent = this.getAttribute('data-en') === 'Show' ? 'Show' : 'Afficher';
+      /* ---------- Rapports protégés ----------
+         Attention : cette protection est uniquement côté navigateur.
+         Les noms des PDF restent lisibles dans le code source. */
+      const PASSWORD = 'votre_mot_de_passe'; // à remplacer
+      let unlocked = false;
+
+      const prompt = document.getElementById('password-prompt');
+      const input = document.getElementById('document-password');
+      const error = document.getElementById('password-error');
+      const toggle = document.getElementById('toggle-password');
+
+      function unlock() {
+        unlocked = true;
+        document.querySelectorAll('.btn.protected').forEach(btn => {
+          btn.href = btn.getAttribute('data-pdf');
+          btn.setAttribute('download', '');
+        });
+        prompt.classList.remove('open');
+      }
+
+      document.querySelectorAll('.btn.protected').forEach(btn => {
+        btn.addEventListener('click', e => {
+          if (!unlocked) {
+            e.preventDefault();
+            prompt.classList.add('open');
+            prompt.scrollIntoView({ block: 'center' });
+            input.focus();
           }
         });
-      }
-    });
-
-  // Traduction du site - Version corrigée (utilise innerHTML pour garder les liens cliquables)
-  document.getElementById('translate-btn').addEventListener('click', function() {
-    const isCurrentlyEnglish = this.textContent === 'FR'; // Si le bouton montre 'FR', c'est que la langue actuelle est anglais
-    
-    // Basculer entre les textes anglais/français pour tous les éléments
-    document.querySelectorAll('[data-en], [data-fr]').forEach(element => {
-      // Pour les éléments avec les deux attributs (data-en et data-fr)
-      if (element.hasAttribute('data-en') && element.hasAttribute('data-fr')) {
-        if (isCurrentlyEnglish) {
-          // Passer au français
-          element.innerHTML = element.getAttribute('data-fr');
-        } else {
-          // Revenir à l'anglais
-          element.innerHTML = element.getAttribute('data-en');
-        }
-      }
-      // Pour les éléments avec un seul attribut
-      else if (isCurrentlyEnglish && element.hasAttribute('data-fr')) {
-        element.innerHTML = element.getAttribute('data-fr');
-      } 
-      else if (!isCurrentlyEnglish && element.hasAttribute('data-en')) {
-        element.innerHTML = element.getAttribute('data-en');
-      }
-      
-      // Gestion spéciale des placeholders
-      if (element.hasAttribute('data-placeholder-en') && element.hasAttribute('data-placeholder-fr')) {
-        if (isCurrentlyEnglish) {
-          element.setAttribute('placeholder', element.getAttribute('data-placeholder-fr'));
-        } else {
-          element.setAttribute('placeholder', element.getAttribute('data-placeholder-en'));
-        }
-      }
-    });
-    
-    // Changer le texte du bouton
-    this.textContent = isCurrentlyEnglish ? 'EN' : 'FR';
-    
-    // Mettre à jour le texte du bouton toggle password si il existe
-    const toggleBtn = document.getElementById('togglePassword');
-    if (toggleBtn) {
-      toggleBtn.textContent = isCurrentlyEnglish ? 'Masquer' : 'Hide';
-    }
-    
-    // Mettre à jour le message d'erreur si visible
-    const errorElement = document.getElementById('password-error');
-    if (errorElement && errorElement.style.display !== 'none') {
-      errorElement.textContent = isCurrentlyEnglish ? 'Mot de passe incorrect. Veuillez réessayer.' : 'Incorrect password. Please try again.';
-    }
-  });
-
-    // Fonction pour vérifier le mot de passe
-    function checkPassword() {
-      const password = document.getElementById('document-password').value;
-      const correctPassword = "votre_mot_de_passe"; // Remplacez par votre vrai mot de passe
-      const errorElement = document.getElementById('password-error');
-      
-      if (password === correctPassword) {
-        // Stocker que l'utilisateur est authentifié
-        sessionStorage.setItem('authenticated', 'true');
-        // Masquer la prompt
-        document.getElementById('password-prompt').style.display = 'none';
-        // Autoriser les téléchargements
-        enableDownloads();
-      } else {
-        errorElement.style.display = 'block';
-        // Mettre à jour le texte d'erreur selon la langue
-        const isFrench = document.getElementById('translate-btn').textContent === 'EN';
-        errorElement.textContent = isFrench ? 'Mot de passe incorrect. Veuillez réessayer.' : 'Incorrect password. Please try again.';
-      }
-    }
-
-    // Fonction pour activer les téléchargements
-    function enableDownloads() {
-      document.querySelectorAll('.download-btn').forEach(btn => {
-        const pdf = btn.getAttribute('data-pdf');
-        if (pdf) {
-          btn.href = pdf;
-          btn.setAttribute('download', '');
-        }
       });
-    }
 
-    // Gestion du clic sur les boutons de téléchargement
-    document.querySelectorAll('.download-btn').forEach(btn => {
-      btn.addEventListener('click', function(e) {
-        // Si le bouton a un attribut data-pdf (donc protégé)
-        if (this.getAttribute('data-pdf') && sessionStorage.getItem('authenticated') !== 'true') {
-          e.preventDefault();
-          // Afficher la prompt de mot de passe
-          document.getElementById('password-prompt').style.display = 'block';
+      function checkPassword() {
+        if (input.value === PASSWORD) {
+          error.classList.remove('show');
+          unlock();
+        } else {
+          error.classList.add('show');
+          input.select();
         }
-        // Sinon, le téléchargement se fait normalement (pour le rapport 3A)
+      }
+      document.getElementById('submit-password').addEventListener('click', checkPassword);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
+
+      toggle.addEventListener('click', () => {
+        const hidden = input.type === 'password';
+        input.type = hidden ? 'text' : 'password';
+        toggle.innerHTML = hidden
+          ? '<span class="en">Hide</span><span class="fr">Masquer</span>'
+          : '<span class="en">Show</span><span class="fr">Afficher</span>';
       });
-    });
+    })();
   </script>
 </body>
-
-  
 </html>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RV5EL5963W"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-RV5EL5963W');
-</script>
